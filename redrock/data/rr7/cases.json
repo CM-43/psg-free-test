@@ -1,0 +1,494 @@
+{
+  "cases": [
+    {
+      "number": 1,
+      "mechanism": "dropdowns",
+      "calculator": false,
+      "prompt": "Rangers divided Salt Marsh Strand into 32 stretches of 100 m each and recorded the number of Ghost Crab burrows found in every stretch during Season 2. The histogram below shows how many stretches fall into each band of burrow counts:",
+      "data": [
+        {
+          "kind": "bar_chart",
+          "categories": [
+            "0–9",
+            "10–19",
+            "20–29",
+            "30–39",
+            "40–49"
+          ],
+          "x_axis": "Burrows recorded in the stretch",
+          "y_axis": "Number of stretches",
+          "series": [
+            {
+              "name": "Number of stretches",
+              "values": [
+                2,
+                15,
+                7,
+                6,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "question": "Please summarize the histogram by identifying the band in which the mean, the median and the mode of the number of burrows per stretch fall.",
+      "dropdowns": [
+        {
+          "id": "c1_mean",
+          "label": "Mean =",
+          "options": {
+            "r0": "0–9",
+            "r10": "10–19",
+            "r20": "20–29",
+            "r30": "30–39",
+            "r40": "40–49"
+          },
+          "answer": "r20"
+        },
+        {
+          "id": "c1_median",
+          "label": "Median =",
+          "options": {
+            "r0": "0–9",
+            "r10": "10–19",
+            "r20": "20–29",
+            "r30": "30–39",
+            "r40": "40–49"
+          },
+          "answer": "r10"
+        },
+        {
+          "id": "c1_mode",
+          "label": "Mode =",
+          "options": {
+            "r0": "0–9",
+            "r10": "10–19",
+            "r20": "20–29",
+            "r30": "30–39",
+            "r40": "40–49"
+          },
+          "answer": "r10"
+        }
+      ],
+      "explanation": "Mean: without the exact count in each stretch, the standard way to estimate a mean from a histogram is to take the middle of each band (5, 15, 25, 35, 45) and weight it by the number of stretches: (2 × 5 + 15 × 15 + 7 × 25 + 6 × 35 + 2 × 45) ÷ 32 = 22.19, which falls in the 20–29 band. Median: there are 32 stretches, so the median lies between the 16th and 17th values in order. The first band holds 2 stretches and the second takes the running total to 17, so the 16th and 17th values are both in the 10–19 band. Mode: the tallest column, 10–19, with 15 stretches. The mean sits in a higher band than the median because the few stretches with 30 or more burrows pull the average up."
+    },
+    {
+      "number": 2,
+      "mechanism": "number",
+      "calculator": true,
+      "prompt": "To measure how many young Marrowick Salmon (smolts) survive the journey from the island's hatchery to the sea, researchers tagged every smolt released over three nights and tracked them past two hazards: the weir pool, where otters hunt, and the estuary mouth, where cormorants hunt. A smolt that is taken at the weir never reaches the estuary.",
+      "data": [
+        {
+          "kind": "table",
+          "draggable": true,
+          "header": [
+            "Release night",
+            "Smolts released",
+            "Taken at the weir (% of those released)",
+            "Taken in the estuary (% of those reaching it)"
+          ],
+          "rows": [
+            [
+              "Night 1",
+              "400",
+              "20",
+              "10"
+            ],
+            [
+              "Night 2",
+              "250",
+              "30",
+              "20"
+            ],
+            [
+              "Night 3",
+              "300",
+              "10",
+              "10"
+            ]
+          ]
+        }
+      ],
+      "question": "What is the overall probability that a smolt released during the three nights survived both hazards? Round your answer to the closest whole percentage point.",
+      "boxes": [
+        {
+          "id": "c2",
+          "label": "Overall survival probability =",
+          "unit": "%",
+          "answer": 71,
+          "accept": {
+            "decimals": 0
+          }
+        }
+      ],
+      "explanation": "The two hazards come one after the other, so the second rate applies only to the smolts that survived the first; the two percentages cannot simply be added. Night by night: Night 1: 400 × (1 − 0.20) × (1 − 0.10) = 288 survivors; Night 2: 250 × (1 − 0.30) × (1 − 0.20) = 140 survivors; Night 3: 300 × (1 − 0.10) × (1 − 0.10) = 243 survivors. Total survivors = 671 out of 950 released, so the overall probability = 671 ÷ 950 = 0.706 = 71%. Averaging the three nights' percentages without weighting by the number released gives a different, wrong answer."
+    },
+    {
+      "number": 3,
+      "mechanism": "dropdowns",
+      "calculator": false,
+      "prompt": "For each of 60 Coastal Pines on the dunes behind Pelican Point, researchers recorded two things: the tree's distance from the shoreline (in m) and its height (in m). They want to see whether trees further from the shore grow taller.",
+      "data": [],
+      "question": "Which chart type best shows whether distance from the shore and tree height are related?",
+      "dropdowns": [
+        {
+          "id": "c3",
+          "label": "Answer",
+          "options": {
+            "scatter": "Scatter plot",
+            "histogram": "Histogram",
+            "line": "Line chart",
+            "bar": "Bar chart"
+          },
+          "answer": "scatter"
+        }
+      ],
+      "explanation": "The question asks whether two measured variables move together. That is a correlation, and the scatter plot is the chart for a correlation between two variables: it puts one tree at each point, distance on one axis and height on the other, so a relationship shows as a pattern in the points. A histogram shows how one variable is distributed (how many trees fall into each distance band) and cannot show how two variables relate; a line chart shows a trend over time, and the trees are not a sequence in time; a bar chart compares categories at a point in time, and there are no categories here, only 60 pairs of measurements."
+    },
+    {
+      "number": 4,
+      "mechanism": "collect",
+      "calculator": false,
+      "prompt": "Slate Gulls nest in colonies on two headlands of Marrowick Island, North Cliff and Reef Rock, and fly from there to hunt Lagoon Sprats in the shallows. The table below shows the expected hunting activity of the existing colonies in Season 3:",
+      "data": [
+        {
+          "kind": "table",
+          "header": [
+            "",
+            "North Cliff",
+            "Reef Rock"
+          ],
+          "rows": [
+            [
+              "Colonies",
+              "[[c4_ex_col_n]]",
+              "[[c4_ex_col_r]]"
+            ],
+            [
+              "Average birds per colony",
+              "[[c4_ex_birds_n]]",
+              "[[c4_ex_birds_r]]"
+            ],
+            [
+              "Average hunting flights per bird per season",
+              "[[c4_ex_fl_n]]",
+              "[[c4_ex_fl_r]]"
+            ],
+            [
+              "Average sprats taken per flight",
+              "[[c4_ex_take_n]]",
+              "[[c4_ex_take_r]]"
+            ],
+            [
+              "Average eggs per gull nest",
+              "[[c4_ex_eggs_n]]",
+              "[[c4_ex_eggs_r]]"
+            ],
+            [
+              "Expected growth in flights after Season 3 (%)",
+              "[[c4_ex_gr_n]]",
+              "[[c4_ex_gr_r]]"
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "text": "Assume that new colonies will settle on both headlands before Season 3 begins, with the following expected hunting activity:"
+        },
+        {
+          "kind": "table",
+          "header": [
+            "",
+            "North Cliff",
+            "Reef Rock"
+          ],
+          "rows": [
+            [
+              "Colonies",
+              "[[c4_new_col_n]]",
+              "[[c4_new_col_r]]"
+            ],
+            [
+              "Average birds per colony",
+              "[[c4_new_birds_n]]",
+              "[[c4_new_birds_r]]"
+            ],
+            [
+              "Average hunting flights per bird per season",
+              "[[c4_new_fl_n]]",
+              "[[c4_new_fl_r]]"
+            ],
+            [
+              "Average sprats taken per flight",
+              "[[c4_new_take_n]]",
+              "[[c4_new_take_r]]"
+            ],
+            [
+              "Average eggs per gull nest",
+              "[[c4_new_eggs_n]]",
+              "[[c4_new_eggs_r]]"
+            ],
+            [
+              "Expected growth in flights after Season 3 (%)",
+              "[[c4_new_gr_n]]",
+              "[[c4_new_gr_r]]"
+            ]
+          ]
+        }
+      ],
+      "question": "What information is used to determine the total number of Lagoon Sprats taken by the Slate Gulls of North Cliff during Season 3? Collect the relevant data into the Research Journal.",
+      "items": {
+        "c4_ex_col_n": {
+          "label": "Existing colonies on North Cliff",
+          "required": true,
+          "text": "4"
+        },
+        "c4_ex_col_r": {
+          "label": "Existing colonies on Reef Rock",
+          "required": false,
+          "text": "6"
+        },
+        "c4_ex_birds_n": {
+          "label": "Average birds per existing colony on North Cliff",
+          "required": true,
+          "text": "30"
+        },
+        "c4_ex_birds_r": {
+          "label": "Average birds per existing colony on Reef Rock",
+          "required": false,
+          "text": "25"
+        },
+        "c4_ex_fl_n": {
+          "label": "Average hunting flights per bird per season, existing colonies on North Cliff",
+          "required": true,
+          "text": "12"
+        },
+        "c4_ex_fl_r": {
+          "label": "Average hunting flights per bird per season, existing colonies on Reef Rock",
+          "required": false,
+          "text": "15"
+        },
+        "c4_ex_take_n": {
+          "label": "Average sprats taken per flight, existing colonies on North Cliff",
+          "required": true,
+          "text": "2"
+        },
+        "c4_ex_take_r": {
+          "label": "Average sprats taken per flight, existing colonies on Reef Rock",
+          "required": false,
+          "text": "2"
+        },
+        "c4_ex_eggs_n": {
+          "label": "Average eggs per gull nest, existing colonies on North Cliff",
+          "required": false,
+          "text": "3"
+        },
+        "c4_ex_eggs_r": {
+          "label": "Average eggs per gull nest, existing colonies on Reef Rock",
+          "required": false,
+          "text": "3"
+        },
+        "c4_ex_gr_n": {
+          "label": "Expected growth in flights after Season 3, existing colonies on North Cliff (%)",
+          "required": false,
+          "text": "8"
+        },
+        "c4_ex_gr_r": {
+          "label": "Expected growth in flights after Season 3, existing colonies on Reef Rock (%)",
+          "required": false,
+          "text": "10"
+        },
+        "c4_new_col_n": {
+          "label": "New colonies on North Cliff",
+          "required": true,
+          "text": "2"
+        },
+        "c4_new_col_r": {
+          "label": "New colonies on Reef Rock",
+          "required": false,
+          "text": "1"
+        },
+        "c4_new_birds_n": {
+          "label": "Average birds per new colony on North Cliff",
+          "required": true,
+          "text": "18"
+        },
+        "c4_new_birds_r": {
+          "label": "Average birds per new colony on Reef Rock",
+          "required": false,
+          "text": "20"
+        },
+        "c4_new_fl_n": {
+          "label": "Average hunting flights per bird per season, new colonies on North Cliff",
+          "required": true,
+          "text": "10"
+        },
+        "c4_new_fl_r": {
+          "label": "Average hunting flights per bird per season, new colonies on Reef Rock",
+          "required": false,
+          "text": "14"
+        },
+        "c4_new_take_n": {
+          "label": "Average sprats taken per flight, new colonies on North Cliff",
+          "required": true,
+          "text": "3"
+        },
+        "c4_new_take_r": {
+          "label": "Average sprats taken per flight, new colonies on Reef Rock",
+          "required": false,
+          "text": "2"
+        },
+        "c4_new_eggs_n": {
+          "label": "Average eggs per gull nest, new colonies on North Cliff",
+          "required": false,
+          "text": "3"
+        },
+        "c4_new_eggs_r": {
+          "label": "Average eggs per gull nest, new colonies on Reef Rock",
+          "required": false,
+          "text": "2"
+        },
+        "c4_new_gr_n": {
+          "label": "Expected growth in flights after Season 3, new colonies on North Cliff (%)",
+          "required": false,
+          "text": "12"
+        },
+        "c4_new_gr_r": {
+          "label": "Expected growth in flights after Season 3, new colonies on Reef Rock (%)",
+          "required": false,
+          "text": "9"
+        }
+      },
+      "explanation": "Only North Cliff matters, so the Reef Rock column of both tables can be ignored; and only Season 3 matters, so the growth rows (which describe seasons after it) can be ignored. Sprats taken by a group of colonies = colonies × birds per colony × flights per bird × sprats taken per flight, and the total for North Cliff is that figure for the existing colonies plus the same for the new colonies. So the eight figures needed are colonies, birds per colony, flights per bird and sprats taken per flight, for North Cliff, from both tables. The eggs per gull nest describe the gulls' own breeding and play no part in how many sprats they take."
+    },
+    {
+      "number": 5,
+      "mechanism": "choose_one",
+      "calculator": true,
+      "prompt": "Researchers have modeled how many Sand Plover chicks (H) hatch on the dunes of a beach in a season, using the number of plover nests (N), the average eggs per nest (E), the Marsh Rat density (f, rats per km of dune) and whether a storm surge struck during the season (s = 1 if it did, 0 if it did not). Their records for the dunes of Pelican Point over four seasons are:",
+      "data": [
+        {
+          "kind": "table",
+          "draggable": true,
+          "header": [
+            "Season",
+            "Nests (N)",
+            "Eggs per nest (E)",
+            "Rat density (f)",
+            "Storm surge (s)",
+            "Chicks hatched (H)"
+          ],
+          "rows": [
+            [
+              "Season 1",
+              "100",
+              "80",
+              "1",
+              "0",
+              "4,800"
+            ],
+            [
+              "Season 2",
+              "120",
+              "80",
+              "2",
+              "0",
+              "5,460"
+            ],
+            [
+              "Season 3",
+              "110",
+              "90",
+              "1.5",
+              "1",
+              "5,390"
+            ],
+            [
+              "Season 4",
+              "90",
+              "100",
+              "1",
+              "1",
+              "5,000"
+            ]
+          ]
+        }
+      ],
+      "question": "Which formula best describes the relationship shown in the data?",
+      "options": {
+        "a": "H = 0.6 × N × E − 300 × (f − 1) − 400 × s",
+        "b": "H = 0.6 × N × E − 300 × f − 400 × s",
+        "c": "H = 0.5 × N × E − 300 × (f − 1) − 400 × s",
+        "d": "H = 0.6 × N × E − 400 × (f − 1) − 300 × s"
+      },
+      "answer": "a",
+      "option_explanations": {
+        "a": "Correct. Season 1: 0.6 × 100 × 80 − 300 × 0 − 400 × 0 = 4,800. Season 2: 0.6 × 120 × 80 − 300 × 1 − 0 = 5,460. Season 3: 0.6 × 110 × 90 − 300 × 0.5 − 400 = 5,390. Season 4: 0.6 × 90 × 100 − 0 − 400 = 5,000. All four match the table.",
+        "b": "Season 1 gives 0.6 × 100 × 80 − 300 × 1 = 4,500, not 4,800.",
+        "c": "Season 1 gives 0.5 × 100 × 80 = 4,000, not 4,800.",
+        "d": "Season 1 matches (4,800), but Season 2 gives 0.6 × 120 × 80 − 400 × 1 = 5,360, not 5,460. Check every season, not just the first."
+      },
+      "explanation": "Plug each season's numbers into each formula and compare with the chicks column. Season 1 (f = 1, s = 0) rules out b and c at once; formula d also fits Season 1, so Season 2 is needed to rule it out. Only formula a reproduces all four seasons."
+    },
+    {
+      "number": 6,
+      "mechanism": "choose_many",
+      "calculator": false,
+      "prompt": "During Season 2, rangers recorded in the dunes behind every beach the number of Burrowing Rabbit warrens, the number of Feral Cat sightings on their night patrols, and the number of warrens the cats raided:",
+      "data": [
+        {
+          "kind": "table",
+          "header": [
+            "Beach",
+            "Warrens",
+            "Feral Cat sightings",
+            "Warrens raided by cats"
+          ],
+          "rows": [
+            [
+              "Coral Cove",
+              "175",
+              "24",
+              "42"
+            ],
+            [
+              "Driftwood Bay",
+              "130",
+              "0",
+              "0"
+            ],
+            [
+              "Pelican Point",
+              "110",
+              "30",
+              "44"
+            ],
+            [
+              "Salt Marsh Strand",
+              "95",
+              "36",
+              "19"
+            ]
+          ]
+        }
+      ],
+      "question": "Which of the following statements are supported by the data? You may select more than one.",
+      "options": {
+        "a": "Beaches with more Feral Cat sightings always lose a larger share of their warrens to cats.",
+        "b": "Pelican Point had the largest share of its warrens raided by cats.",
+        "c": "Driftwood Bay is the beach where a warren is most likely to survive the season.",
+        "d": "None of the above."
+      },
+      "answer": [
+        "b"
+      ],
+      "option_explanations": {
+        "a": "Not supported. The key word is \"always\". Salt Marsh Strand had the most sightings (36) but lost the smallest share of its warrens (19 of 95 = 20%), fewer than Coral Cove (42 of 175 = 24%) with fewer sightings.",
+        "b": "Supported. Shares raided: Coral Cove 42 ÷ 175 = 24%, Driftwood Bay 0%, Pelican Point 44 ÷ 110 = 40%, Salt Marsh Strand 19 ÷ 95 = 20%. Pelican Point's is the largest.",
+        "c": "Not supported. The table shows losses to cats only. Whether a warren survives the season also depends on other causes the table says nothing about, so \"most likely to survive the season\" cannot be read from it, however plausible it sounds.",
+        "d": "Not supported, because statement b is supported."
+      },
+      "explanation": "Only statement b can be established from the table. Statement a fails on one beach, and one exception is enough to break an \"always\". Statement c goes beyond what the table measures. Do not select a statement unless the data makes it certain."
+    }
+  ]
+}

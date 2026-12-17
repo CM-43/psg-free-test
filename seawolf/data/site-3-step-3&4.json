@@ -1,0 +1,148 @@
+{
+ "Sheet1": [
+  {
+   "Name": "Microbe 67",
+   "Rigidity": 7,
+   "Mobility": 6,
+   "Size": 10,
+   "Trait": "Heat Resistant",
+   "Category": "Existing"
+  },
+  {
+   "Name": "Microbe 79",
+   "Rigidity": 5,
+   "Mobility": 10,
+   "Size": 4,
+   "Trait": "Heat Resistant",
+   "Category": "Existing"
+  },
+  {
+   "Name": "Microbe 98",
+   "Rigidity": 7,
+   "Mobility": 5,
+   "Size": 2,
+   "Trait": "Hydrophilic",
+   "Category": "Existing"
+  },
+  {
+   "Name": "Microbe 66",
+   "Rigidity": 9,
+   "Mobility": 3,
+   "Size": 1,
+   "Trait": "Aerobic",
+   "Category": "Existing"
+  },
+  {
+   "Name": "Microbe 53",
+   "Rigidity": 1,
+   "Mobility": 1,
+   "Size": 9,
+   "Trait": "Hydrophilic",
+   "Category": "Existing"
+  },
+  {
+   "Name": "Microbe 45",
+   "Rigidity": 2,
+   "Mobility": 9,
+   "Size": 9,
+   "Trait": "Hydrophilic",
+   "Category": "Existing"
+  },
+  {
+   "Name": "Microbe 4",
+   "Rigidity": 10,
+   "Mobility": 8,
+   "Size": 1,
+   "Trait": "Aerobic",
+   "Category": "Set 1"
+  },
+  {
+   "Name": "Microbe 34",
+   "Rigidity": 7,
+   "Mobility": 3,
+   "Size": 3,
+   "Trait": "Pressure Resistant",
+   "Category": "Set 1"
+  },
+  {
+   "Name": "Microbe 87",
+   "Rigidity": 2,
+   "Mobility": 6,
+   "Size": 5,
+   "Trait": "Heat Resistant",
+   "Category": "Set 1"
+  },
+  {
+   "Name": "Microbe 7",
+   "Rigidity": 7,
+   "Mobility": 7,
+   "Size": 6,
+   "Trait": "Pressure Resistant",
+   "Category": "Set 2"
+  },
+  {
+   "Name": "Microbe 28",
+   "Rigidity": 1,
+   "Mobility": 7,
+   "Size": 10,
+   "Trait": "Heat Resistant",
+   "Category": "Set 2"
+  },
+  {
+   "Name": "Microbe 81",
+   "Rigidity": 4,
+   "Mobility": 3,
+   "Size": 6,
+   "Trait": "Heat Resistant",
+   "Category": "Set 2"
+  },
+  {
+   "Name": "Microbe 99",
+   "Rigidity": 7,
+   "Mobility": 9,
+   "Size": 8,
+   "Trait": "Hydrophilic",
+   "Category": "Set 3"
+  },
+  {
+   "Name": "Microbe 12",
+   "Rigidity": 5,
+   "Mobility": 8,
+   "Size": 2,
+   "Trait": "Hydrophilic",
+   "Category": "Set 3"
+  },
+  {
+   "Name": "Microbe 29",
+   "Rigidity": 8,
+   "Mobility": 6,
+   "Size": 2,
+   "Trait": "Hydrophilic",
+   "Category": "Set 3"
+  },
+  {
+   "Name": "Microbe 85",
+   "Rigidity": 3,
+   "Mobility": 2,
+   "Size": 5,
+   "Trait": "Hydrophilic",
+   "Category": "Set 4"
+  },
+  {
+   "Name": "Microbe 65",
+   "Rigidity": 2,
+   "Mobility": 2,
+   "Size": 2,
+   "Trait": "Pressure Resistant",
+   "Category": "Set 4"
+  },
+  {
+   "Name": "Microbe 88",
+   "Rigidity": 4,
+   "Mobility": 8,
+   "Size": 4,
+   "Trait": "Aerobic",
+   "Category": "Set 4"
+  }
+ ]
+}

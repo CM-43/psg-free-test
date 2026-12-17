@@ -1,0 +1,74 @@
+{
+ "Sheet1": [
+  {
+   "Name": "Microbe 55",
+   "Rigidity": 6,
+   "Mobility": 9,
+   "Size": 3,
+   "Trait": "Aerobic"
+  },
+  {
+   "Name": "Microbe 39",
+   "Rigidity": 7,
+   "Mobility": 9,
+   "Size": 2,
+   "Trait": "Hydrophilic"
+  },
+  {
+   "Name": "Microbe 95",
+   "Rigidity": 1,
+   "Mobility": 4,
+   "Size": 6,
+   "Trait": "Pressure Resistant"
+  },
+  {
+   "Name": "Microbe 41",
+   "Rigidity": 10,
+   "Mobility": 5,
+   "Size": 3,
+   "Trait": "Aerobic"
+  },
+  {
+   "Name": "Microbe 80",
+   "Rigidity": 10,
+   "Mobility": 6,
+   "Size": 8,
+   "Trait": "Aerobic"
+  },
+  {
+   "Name": "Microbe 18",
+   "Rigidity": 5,
+   "Mobility": 6,
+   "Size": 7,
+   "Trait": "Hydrophilic"
+  },
+  {
+   "Name": "Microbe 71",
+   "Rigidity": 1,
+   "Mobility": 9,
+   "Size": 4,
+   "Trait": "Hydrophilic"
+  },
+  {
+   "Name": "Microbe 100",
+   "Rigidity": 8,
+   "Mobility": 2,
+   "Size": 10,
+   "Trait": "Aerobic"
+  },
+  {
+   "Name": "Microbe 40",
+   "Rigidity": 10,
+   "Mobility": 5,
+   "Size": 6,
+   "Trait": "Pressure Resistant"
+  },
+  {
+   "Name": "Microbe 30",
+   "Rigidity": 10,
+   "Mobility": 4,
+   "Size": 8,
+   "Trait": "Aerobic"
+  }
+ ]
+}

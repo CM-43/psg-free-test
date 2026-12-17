@@ -1,0 +1,480 @@
+{
+  "directions": "Drag only the relevant data into your Research Journal for the study's Objective.",
+  "tabs": [
+    {
+      "id": "objective",
+      "label": "Objective"
+    },
+    {
+      "id": "study",
+      "label": "Study"
+    },
+    {
+      "id": "exhibit1",
+      "label": "Exhibit 1"
+    },
+    {
+      "id": "exhibit2",
+      "label": "Exhibit 2"
+    },
+    {
+      "id": "exhibit3",
+      "label": "Exhibit 3"
+    }
+  ],
+  "sections": [
+    {
+      "id": "objective",
+      "heading": "Research Information",
+      "blocks": [
+        {
+          "kind": "text",
+          "text": "Marrowick Island's four beaches are among the last nesting grounds of the Emberback Sea Turtle. Each season, females come ashore at night to lay their eggs in the sand; some weeks later the hatchlings dig their way out and crawl to the sea."
+        },
+        {
+          "kind": "text",
+          "text": "Nest numbers had been falling for years. [[program_start]], the island's conservation trust began counting the nests on every beach and tracking what happens to the eggs and the hatchlings."
+        },
+        {
+          "kind": "text",
+          "text": "Your team of ecologists has been asked to assess two programs planned for Season 3."
+        },
+        {
+          "kind": "heading",
+          "text": "Objective"
+        },
+        {
+          "kind": "text",
+          "text": "[[objective_line]]"
+        }
+      ]
+    },
+    {
+      "id": "study",
+      "heading": "Study Information",
+      "blocks": [
+        {
+          "kind": "text",
+          "text": "The nest counts for every beach are in Exhibit 1. [[growth]]. [[rates_hold]]. [[return_interval]]."
+        },
+        {
+          "kind": "text",
+          "text": "Dune Foxes dig up nests and eat the eggs: [[fox_presence]]. Slate Gulls hunt hatchlings on the beaches at dawn. [[def_reaching]]."
+        },
+        {
+          "kind": "text",
+          "text": "[[storm]]."
+        },
+        {
+          "kind": "heading",
+          "text": "Programs planned for Season 3"
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Hatchery: [[hatchery_share]]. [[hatchery_uplift]].",
+            "Fox control: [[fox_control]]."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exhibit1",
+      "heading": "Exhibit 1: Emberback Nests and Hatchlings by Beach",
+      "blocks": [
+        {
+          "kind": "table",
+          "header": [
+            "Beach",
+            "Nests, Season 1",
+            "Nests, Season 2",
+            "Eggs per nest",
+            "Hatchlings reaching the sea, Season 1"
+          ],
+          "rows": [
+            [
+              "Coral Cove",
+              "[[ex1_1_1]]",
+              "[[ex1_1_2]]",
+              "[[ex1_1_3]]",
+              "[[ex1_1_4]]"
+            ],
+            [
+              "Driftwood Bay",
+              "[[ex1_2_1]]",
+              "[[ex1_2_2]]",
+              "[[ex1_2_3]]",
+              "[[ex1_2_4]]"
+            ],
+            [
+              "Pelican Point",
+              "[[ex1_3_1]]",
+              "[[ex1_3_2]]",
+              "[[ex1_3_3]]",
+              "[[ex1_3_4]]"
+            ],
+            [
+              "Salt Marsh Strand",
+              "[[ex1_4_1]]",
+              "[[ex1_4_2]]",
+              "[[ex1_4_3]]",
+              "[[ex1_4_4]]"
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "text": "Since Exhibit 1 was compiled, the Season 2 nest counts have been revised. The following was noted:"
+        },
+        {
+          "kind": "list",
+          "items": [
+            "[[add_1]]",
+            "[[add_2]]",
+            "[[add_3]]",
+            "[[add_4]]",
+            "[[add_5]]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exhibit2",
+      "heading": "Exhibit 2: Share of Hatchlings Taken by Slate Gulls on the Crawl to the Sea, Season 2 (%)",
+      "blocks": [
+        {
+          "kind": "bar_chart",
+          "categories": [
+            "Coral Cove",
+            "Driftwood Bay",
+            "Pelican Point",
+            "Salt Marsh Strand"
+          ],
+          "series": [
+            {
+              "name": "Share of hatchlings taken by Slate Gulls (%)",
+              "values": [
+                25.0,
+                20.0,
+                30.0,
+                15.0
+              ],
+              "items": [
+                "ex2_1",
+                "ex2_2",
+                "ex2_3",
+                "ex2_4"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exhibit3",
+      "heading": "Exhibit 3: Egg Losses and Hatching by Beach, Season 2",
+      "blocks": [
+        {
+          "kind": "table",
+          "header": [
+            "Beach",
+            "Eggs taken by Dune Foxes (% of eggs laid)",
+            "Remaining eggs that hatch (%)",
+            "Female share of hatchlings (%)"
+          ],
+          "rows": [
+            [
+              "Coral Cove",
+              "[[ex3_1_1]]",
+              "[[ex3_1_2]]",
+              "[[ex3_1_3]]"
+            ],
+            [
+              "Driftwood Bay",
+              "[[ex3_2_1]]",
+              "[[ex3_2_2]]",
+              "[[ex3_2_3]]"
+            ],
+            [
+              "Pelican Point",
+              "[[ex3_3_1]]",
+              "[[ex3_3_2]]",
+              "[[ex3_3_3]]"
+            ],
+            [
+              "Salt Marsh Strand",
+              "[[ex3_4_1]]",
+              "[[ex3_4_2]]",
+              "[[ex3_4_3]]"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "items": {
+    "objective_line": {
+      "label": "Objective",
+      "text": "Determine whether, with the hatchery program and the fox control in place, the number of Emberback hatchlings reaching the sea in Season 3 will exceed the Season 1 level on Coral Cove and Driftwood Bay.",
+      "required": true,
+      "needed_for": "Every question: it names the two beaches that matter and the Season 1 level to compare against"
+    },
+    "program_start": {
+      "label": "Start of the nest counts",
+      "text": "Three seasons ago",
+      "required": false
+    },
+    "growth": {
+      "label": "Expected change in nests from Season 2 to Season 3",
+      "text": "Nest counts in Season 3 are expected to be 5% higher than the revised Season 2 counts on every beach",
+      "required": true,
+      "needed_for": "Question 2"
+    },
+    "rates_hold": {
+      "label": "Loss rates in Season 3",
+      "text": "The loss rates in Exhibits 2 and 3 are expected to hold unchanged in Season 3",
+      "required": true,
+      "needed_for": "Questions 2 and 3: Season 3 uses the Season 2 rates"
+    },
+    "return_interval": {
+      "label": "Nesting frequency of females",
+      "text": "A female Emberback nests once every three seasons on average",
+      "required": false
+    },
+    "fox_presence": {
+      "label": "Where Dune Foxes are present",
+      "text": "Dune Foxes are present on Coral Cove, Pelican Point and Salt Marsh Strand; Driftwood Bay, cut off by the tidal channel, has none",
+      "required": true,
+      "needed_for": "Questions 1 to 3: Driftwood Bay loses no eggs to foxes, so the fox control adds nothing there"
+    },
+    "def_reaching": {
+      "label": "Definition of hatchlings reaching the sea",
+      "text": "For the purposes of this study, hatchlings reaching the sea are the hatchlings that leave the nest minus those taken by Slate Gulls on the crawl",
+      "required": true,
+      "needed_for": "Questions 1 to 3"
+    },
+    "storm": {
+      "label": "Season 2 storm surge",
+      "text": "In Season 2 a storm surge washed out 12% of the nests on Pelican Point and Salt Marsh Strand; no storm is forecast for Season 3",
+      "required": false
+    },
+    "hatchery_share": {
+      "label": "Share of nests moved to the hatchery",
+      "text": "40% of the nests laid on Coral Cove and Driftwood Bay will be moved into a fenced hatchery on the night they are laid",
+      "required": true,
+      "needed_for": "Question 3"
+    },
+    "hatchery_uplift": {
+      "label": "Effect of the hatchery on a nest",
+      "text": "Taking everything into account, a nest raised in the hatchery is expected to send 20% more hatchlings to the sea than the same nest left on the beach",
+      "required": true,
+      "needed_for": "Question 3"
+    },
+    "fox_control": {
+      "label": "Effect of the fox control",
+      "text": "Trapping is expected to cut the share of eggs taken by Dune Foxes by two-fifths on every beach where they are present",
+      "required": true,
+      "needed_for": "Question 3"
+    },
+    "add_1": {
+      "label": "Revision #1",
+      "text": "Coral Cove: 15 of the nests counted in Season 2 were false crawls with no eggs",
+      "required": true,
+      "needed_for": "Question 1"
+    },
+    "add_2": {
+      "label": "Revision #2",
+      "text": "Driftwood Bay: 10 nests were found after the Season 2 count",
+      "required": true,
+      "needed_for": "Question 1"
+    },
+    "add_3": {
+      "label": "Revision #3",
+      "text": "Pelican Point: 6 nests were found after the Season 2 count",
+      "required": false
+    },
+    "add_4": {
+      "label": "Revision #4",
+      "text": "Salt Marsh Strand: 5 of the nests counted in Season 2 were false crawls",
+      "required": false
+    },
+    "add_5": {
+      "label": "Revision #5",
+      "text": "Coral Cove: the Dune Fox count rose from 6 to 9 during Season 2",
+      "required": false
+    },
+    "ex1_1_1": {
+      "label": "Nests on Coral Cove, Season 1",
+      "text": "144",
+      "required": false
+    },
+    "ex1_1_2": {
+      "label": "Nests on Coral Cove, Season 2",
+      "text": "175",
+      "required": true,
+      "needed_for": "Question 1"
+    },
+    "ex1_1_3": {
+      "label": "Eggs per nest on Coral Cove",
+      "text": "85",
+      "required": true,
+      "needed_for": "Question 1"
+    },
+    "ex1_1_4": {
+      "label": "Hatchlings reaching the sea from Coral Cove, Season 1",
+      "text": "5,508",
+      "required": true,
+      "needed_for": "Question 4 and the Report: the Season 1 level"
+    },
+    "ex1_2_1": {
+      "label": "Nests on Driftwood Bay, Season 1",
+      "text": "165",
+      "required": false
+    },
+    "ex1_2_2": {
+      "label": "Nests on Driftwood Bay, Season 2",
+      "text": "130",
+      "required": true,
+      "needed_for": "Question 1"
+    },
+    "ex1_2_3": {
+      "label": "Eggs per nest on Driftwood Bay",
+      "text": "85",
+      "required": true,
+      "needed_for": "Question 1"
+    },
+    "ex1_2_4": {
+      "label": "Hatchlings reaching the sea from Driftwood Bay, Season 1",
+      "text": "8,415",
+      "required": true,
+      "needed_for": "Question 4 and the Report: the Season 1 level"
+    },
+    "ex1_3_1": {
+      "label": "Nests on Pelican Point, Season 1",
+      "text": "98",
+      "required": false
+    },
+    "ex1_3_2": {
+      "label": "Nests on Pelican Point, Season 2",
+      "text": "110",
+      "required": false
+    },
+    "ex1_3_3": {
+      "label": "Eggs per nest on Pelican Point",
+      "text": "80",
+      "required": false
+    },
+    "ex1_3_4": {
+      "label": "Hatchlings reaching the sea from Pelican Point, Season 1",
+      "text": "2,305",
+      "required": false
+    },
+    "ex1_4_1": {
+      "label": "Nests on Salt Marsh Strand, Season 1",
+      "text": "120",
+      "required": false
+    },
+    "ex1_4_2": {
+      "label": "Nests on Salt Marsh Strand, Season 2",
+      "text": "95",
+      "required": false
+    },
+    "ex1_4_3": {
+      "label": "Eggs per nest on Salt Marsh Strand",
+      "text": "90",
+      "required": false
+    },
+    "ex1_4_4": {
+      "label": "Hatchlings reaching the sea from Salt Marsh Strand, Season 1",
+      "text": "6,633",
+      "required": false
+    },
+    "ex2_1": {
+      "label": "Share of hatchlings taken by Slate Gulls on Coral Cove (%)",
+      "text": "25",
+      "required": true,
+      "needed_for": "Questions 1 to 3"
+    },
+    "ex2_2": {
+      "label": "Share of hatchlings taken by Slate Gulls on Driftwood Bay (%)",
+      "text": "20",
+      "required": true,
+      "needed_for": "Questions 1 to 3"
+    },
+    "ex2_3": {
+      "label": "Share of hatchlings taken by Slate Gulls on Pelican Point (%)",
+      "text": "30",
+      "required": false
+    },
+    "ex2_4": {
+      "label": "Share of hatchlings taken by Slate Gulls on Salt Marsh Strand (%)",
+      "text": "15",
+      "required": false
+    },
+    "ex3_1_1": {
+      "label": "Eggs taken by Dune Foxes on Coral Cove (% of eggs laid)",
+      "text": "25",
+      "required": true,
+      "needed_for": "Questions 1 to 3"
+    },
+    "ex3_1_2": {
+      "label": "Remaining eggs that hatch on Coral Cove (%)",
+      "text": "80",
+      "required": true,
+      "needed_for": "Questions 1 to 3"
+    },
+    "ex3_1_3": {
+      "label": "Female share of hatchlings on Coral Cove (%)",
+      "text": "62",
+      "required": false
+    },
+    "ex3_2_1": {
+      "label": "Eggs taken by Dune Foxes on Driftwood Bay (% of eggs laid)",
+      "text": "none",
+      "required": true,
+      "needed_for": "Questions 1 to 3"
+    },
+    "ex3_2_2": {
+      "label": "Remaining eggs that hatch on Driftwood Bay (%)",
+      "text": "75",
+      "required": true,
+      "needed_for": "Questions 1 to 3"
+    },
+    "ex3_2_3": {
+      "label": "Female share of hatchlings on Driftwood Bay (%)",
+      "text": "58",
+      "required": false
+    },
+    "ex3_3_1": {
+      "label": "Eggs taken by Dune Foxes on Pelican Point (% of eggs laid)",
+      "text": "40",
+      "required": false
+    },
+    "ex3_3_2": {
+      "label": "Remaining eggs that hatch on Pelican Point (%)",
+      "text": "70",
+      "required": false
+    },
+    "ex3_3_3": {
+      "label": "Female share of hatchlings on Pelican Point (%)",
+      "text": "65",
+      "required": false
+    },
+    "ex3_4_1": {
+      "label": "Eggs taken by Dune Foxes on Salt Marsh Strand (% of eggs laid)",
+      "text": "15",
+      "required": false
+    },
+    "ex3_4_2": {
+      "label": "Remaining eggs that hatch on Salt Marsh Strand (%)",
+      "text": "85",
+      "required": false
+    },
+    "ex3_4_3": {
+      "label": "Female share of hatchlings on Salt Marsh Strand (%)",
+      "text": "60",
+      "required": false
+    }
+  },
+  "explanation": "Only the two beaches named in the objective, Coral Cove and Driftwood Bay, matter, and only what changes the number of hatchlings reaching the sea in Season 3 or gives the Season 1 level to compare against. Everything about Pelican Point and Salt Marsh Strand is a distractor. So are the Season 1 nest counts (the comparison is with Season 1 hatchlings, not nests), the storm (no storm is forecast for Season 3), how often a female nests, the female share of hatchlings, and the rise in the fox count (the loss rates are stated to hold)."
+}

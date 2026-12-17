@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Play one game on its own</title>
+<!--
+  tools/play-alone.html — opens one game on its own, to check its content.
+
+    tools/play-alone.html?game=seawolf     (or redrock, or sfl)
+
+  The games refuse to open directly at their own address; they open inside a
+  page on this same address, which is what this page is. Nothing is sent
+  anywhere, and the game shows its own short result at the end.
+-->
+<style>
+  html, body { margin: 0; height: 100%; background: #1f2733; color: #fff; font: 16px/1.6 system-ui, sans-serif; }
+  iframe { border: 0; display: block; width: 100%; height: 100%; }
+  p { padding: 24px; margin: 0; }
+  a { color: #9cc3ff; }
+</style>
+</head>
+<body>
+<p>Choose a game:
+  <a href="?game=redrock">Redrock</a> ·
+  <a href="?game=seawolf">Sea Wolf</a> ·
+  <a href="?game=sfl">Sustainable Futures Lab</a></p>
+<script>
+  (function () {
+    var m = /[?&]game=(redrock|seawolf|sfl)(&|$)/.exec(location.search);
+    if (!m) return;
+    var f = document.createElement('iframe');
+    f.src = '../' + m[1] + '/index.html';
+    f.title = 'The game';
+    f.setAttribute('allow', 'fullscreen');
+    f.setAttribute('allowfullscreen', '');
+    document.body.innerHTML = '';
+    document.body.appendChild(f);
+  }());
+</script>
+</body>
+</html>

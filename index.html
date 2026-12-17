@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free test</title>
+<!--
+  index.html — the free test's frame ("the shell"), made to be shown inside a
+  page of psgsecrets.com.
+
+  It holds the three game cards. Each game runs in its own frame, from its
+  own folder: redrock/, seawolf/, sfl/. Nothing is saved in the browser.
+-->
+<link rel="stylesheet" href="shell.css">
+</head>
+<body>
+
+<!-- The cards are drawn here by shell.js. -->
+<div id="app"></div>
+
+<!-- The game frames. One is made when a game is opened, and taken away when
+     it is finished. -->
+<div id="frames"></div>
+
+<script src="content/settings.js"></script>
+<script src="shell.js"></script>
+</body>
+</html>

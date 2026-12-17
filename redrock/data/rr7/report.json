@@ -1,0 +1,127 @@
+{
+  "written": {
+    "template": "With the hatchery program and the fox control in place, the number of hatchlings reaching the sea from Coral Cove in Season 3 [[a]] exceed the Season 1 level. It is expected to be [[b]] hatchlings, a change of [[c]]% against Season 1.\n\nOn Driftwood Bay, the number of hatchlings reaching the sea in Season 3 [[d]] exceed the Season 1 level. It is expected to be [[e]] hatchlings, a change of [[f]]% against Season 1.",
+    "blanks": {
+      "a": {
+        "kind": "dropdown",
+        "options": {
+          "will": "will",
+          "wont": "won't"
+        },
+        "answer": "will",
+        "explanation": "Question 3 gives 7,797 hatchlings for Season 3 with both programs; Exhibit 1 gives 5,508 for Season 1. 7,797 is more than 5,508, so Coral Cove will exceed its Season 1 level."
+      },
+      "b": {
+        "kind": "number",
+        "answer": 7797,
+        "accept": {
+          "decimals": 0,
+          "any_of": [
+            7795
+          ]
+        },
+        "explanation": "Hatchlings reaching the sea from Coral Cove in Season 3 with both programs, from Question 3."
+      },
+      "c": {
+        "kind": "number",
+        "answer": 42,
+        "accept": {
+          "decimals": 0
+        },
+        "explanation": "The percentage change against Season 1, from Question 4."
+      },
+      "d": {
+        "kind": "dropdown",
+        "options": {
+          "will": "will",
+          "wont": "won't"
+        },
+        "answer": "wont",
+        "explanation": "Question 3 gives 8,097 for Season 3 with both programs; Season 1 was 8,415. 8,097 is less than 8,415, so Driftwood Bay won't exceed its Season 1 level."
+      },
+      "e": {
+        "kind": "number",
+        "answer": 8097,
+        "accept": {
+          "decimals": 0
+        },
+        "explanation": "Hatchlings reaching the sea from Driftwood Bay in Season 3 with both programs, from Question 3."
+      },
+      "f": {
+        "kind": "number",
+        "answer": -4,
+        "accept": {
+          "decimals": 0
+        },
+        "explanation": "The percentage change against Season 1, from Question 4. It is negative: type it with a minus sign."
+      }
+    }
+  },
+  "chart": {
+    "prompt": "Select the best graph to show how the number of hatchlings reaching the sea from Coral Cove and Driftwood Bay changes from Season 1 to Season 3.",
+    "options": [
+      "bar",
+      "line",
+      "pie"
+    ],
+    "default": "bar",
+    "answer": "line",
+    "explanation": "The pie chart shows the components of a single variable; the line chart shows trends over time; the bar chart shows the distribution of a dataset at a given time. We want to show how a number changes across three seasons, which is a trend over time, so the line chart is the most appropriate."
+  },
+  "grid": {
+    "prompt": "Add the relevant information to show how the number of hatchlings reaching the sea from Coral Cove and Driftwood Bay changes from Season 1 to Season 3 with both programs in place. The Season 1 figures are already filled in.",
+    "columns": [
+      "Season 1",
+      "Season 2",
+      "Season 3"
+    ],
+    "rows": [
+      "Coral Cove",
+      "Driftwood Bay"
+    ],
+    "cells": [
+      [
+        {
+          "fixed": "5,508"
+        },
+        {
+          "id": "g_cc_s2",
+          "answer": 6120,
+          "accept": {
+            "decimals": 0
+          }
+        },
+        {
+          "id": "g_cc_s3",
+          "answer": 7797,
+          "accept": {
+            "decimals": 0,
+            "any_of": [
+              7795
+            ]
+          }
+        }
+      ],
+      [
+        {
+          "fixed": "8,415"
+        },
+        {
+          "id": "g_db_s2",
+          "answer": 7140,
+          "accept": {
+            "decimals": 0
+          }
+        },
+        {
+          "id": "g_db_s3",
+          "answer": 8097,
+          "accept": {
+            "decimals": 0
+          }
+        }
+      ]
+    ],
+    "explanation": "Season 1 is given. Season 2 comes from Question 1 (6,120 and 7,140); Season 3 with both programs comes from Question 3 (7,797 and 8,097)."
+  }
+}

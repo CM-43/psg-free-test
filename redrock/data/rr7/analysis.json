@@ -1,0 +1,107 @@
+{
+  "directions": "",
+  "review_text": "Please review if the information in the Research Journal is sufficient. If needed you can go back to the Investigation to collect additional information. You will be able to use only the information in the Research Journal in the next phase.",
+  "questions": [
+    {
+      "number": 1,
+      "text": "Using the revised Season 2 nest counts, how many hatchlings reached the sea from Coral Cove and Driftwood Bay in Season 2? Round your answer to the closest whole number.",
+      "boxes": [
+        {
+          "id": "q1_coral",
+          "label": "Coral Cove",
+          "answer": 6120,
+          "accept": {
+            "decimals": 0
+          },
+          "explanation": "Exhibit 1 counted 175 nests on Coral Cove in Season 2, but Revision #1 says 15 of them were false crawls with no eggs, so the revised count is 175 − 15 = 160 nests. Each nest holds 85 eggs (Exhibit 1): 160 × 85 = 13,600 eggs. Then the three losses in the order the eggs meet them. (1) Dune Foxes take 25% of the eggs (Exhibit 3): 13,600 × (1 − 0.25) = 10,200 eggs left. (2) Of those, 80% hatch: 10,200 × 0.80 = 8,160 hatchlings leave the nest. (3) Slate Gulls take 25% on the crawl (Exhibit 2): 8,160 × (1 − 0.25) = 6,120 hatchlings reach the sea."
+        },
+        {
+          "id": "q1_drift",
+          "label": "Driftwood Bay",
+          "answer": 7140,
+          "accept": {
+            "decimals": 0
+          },
+          "explanation": "Exhibit 1 counted 130 nests on Driftwood Bay in Season 2, and Revision #2 adds 10 nests found after the count: 130 + 10 = 140 nests, so 140 × 85 = 11,900 eggs. Driftwood Bay has no Dune Foxes (Study; Exhibit 3 says \"none\"), so no eggs are lost to foxes: all 11,900 remain. 75% of them hatch: 11,900 × 0.75 = 8,925 hatchlings leave the nest. Slate Gulls take 20%: 8,925 × (1 − 0.20) = 7,140 hatchlings reach the sea. A candidate who applies a fox loss here, or the Season 2 storm, gets the wrong figure: there are no foxes on this beach and the storm struck other beaches."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "text": "Without either program, how many hatchlings will reach the sea from Coral Cove and Driftwood Bay in Season 3? Round your answer to the closest whole number.",
+      "boxes": [
+        {
+          "id": "q2_coral",
+          "label": "Coral Cove",
+          "answer": 6426,
+          "accept": {
+            "decimals": 0
+          },
+          "explanation": "Season 3 nests are 5% higher than the revised Season 2 count: 160 × 1.05 = 168 nests, so 168 × 85 = 14,280 eggs. The loss rates hold, so the same chain as Question 1: 14,280 × (1 − 0.25) × 0.80 × (1 − 0.25) = 6,426. Shortcut: because eggs per nest and every rate are unchanged, Season 3 is simply Question 1 × 1.05 = 6,120 × 1.05 = 6,426."
+        },
+        {
+          "id": "q2_drift",
+          "label": "Driftwood Bay",
+          "answer": 7497,
+          "accept": {
+            "decimals": 0
+          },
+          "explanation": "140 × 1.05 = 147 nests, so 147 × 85 = 12,495 eggs; no fox loss; 12,495 × 0.75 × (1 − 0.20) = 7,497. Or Question 1 × 1.05 = 7,140 × 1.05 = 7,497."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "text": "With both programs, how many hatchlings will reach the sea from Coral Cove and Driftwood Bay in Season 3? The programs are independent: add each one's extra hatchlings to your Question 2 answer. Round your answer to the closest whole number.",
+      "boxes": [
+        {
+          "id": "q3_coral",
+          "label": "Coral Cove",
+          "answer": 7797,
+          "accept": {
+            "decimals": 0,
+            "any_of": [
+              7795
+            ]
+          },
+          "explanation": "Start from Question 2: 6,426 hatchlings without any program. Fox control cuts the share of eggs taken by foxes by two-fifths, so the fox share falls from 25% to 25% × (1 − 2/5) = 15%. Recalculating the chain on the Season 3 eggs (14,280, from Question 2) with the new share: 14,280 × (1 − 0.15) × 0.80 × (1 − 0.25) = 7,282.8, so the fox control adds 7,282.8 − 6,426 = 856.8 hatchlings. Hatchery: 40% of the nests go into the hatchery and each of those nests sends 20% more hatchlings to the sea than it would on the beach, so the extra is 40% × 20% = 8% of the no-program figure: 6,426 × 0.4 × 0.2 = 514.08. Both programs: 6,426 + 856.8 + 514.08 = 7,796.88, which rounds to 7,797. The instruction to treat the programs as independent matters: applying the 8% to the fox-controlled figure instead (7,282.8 × 1.08 = 7,865.424) compounds the two and gives 7,865, which is wrong."
+        },
+        {
+          "id": "q3_drift",
+          "label": "Driftwood Bay",
+          "answer": 8097,
+          "accept": {
+            "decimals": 0
+          },
+          "explanation": "Start from Question 2: 7,497 hatchlings. Fox control adds nothing on Driftwood Bay, because there are no Dune Foxes there to control: the extra is 0. This is the trap in the question. Hatchery: 40% × 20% = 8% of the no-program figure: 7,497 × 0.08 = 599.76. Both programs: 7,497 + 0 + 599.76 = 8,096.76, which rounds to 8,097."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "text": "With both programs in place, by what percentage will hatchlings reaching the sea in Season 3 differ from the Season 1 level on Coral Cove and Driftwood Bay? Round your answer to the closest whole percentage point, and use a minus sign for a fall.",
+      "boxes": [
+        {
+          "id": "q4_coral",
+          "label": "Coral Cove",
+          "unit": "%",
+          "answer": 42,
+          "accept": {
+            "decimals": 0
+          },
+          "explanation": "Season 1 level (Exhibit 1): 5,508 hatchlings reaching the sea. Season 3 with both programs (Question 3): 7,797. Change = 7,797 ÷ 5,508 − 1 = 0.416 = 42%. Note that the comparison is with the Season 1 hatchlings, not the Season 1 nests."
+        },
+        {
+          "id": "q4_drift",
+          "label": "Driftwood Bay",
+          "unit": "%",
+          "answer": -4,
+          "accept": {
+            "decimals": 0
+          },
+          "explanation": "Season 1 level: 8,415. Season 3 with both programs: 8,097. Change = 8,097 ÷ 8,415 − 1 = −0.038 = −4%. Driftwood Bay falls short of its Season 1 level even with the hatchery, because its nest count dropped between Season 1 and Season 2 and the fox control cannot help a beach that has no foxes."
+        }
+      ]
+    }
+  ]
+}
