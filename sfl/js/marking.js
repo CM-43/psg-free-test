@@ -339,6 +339,90 @@ var MARKING = (function () {
     return out;
   }
 
+  /* ======================================================================
+     7. WHEN THE CLOCK RUNS OUT (free test, round 5b; WK's ruling RF-D23)
+
+     The game ends at 0:00 and only what was CONFIRMED before then counts.
+     markRun above is not changed and still marks every run that ends in
+     time; this marks a run that the clock cut off. It works on a copy of
+     the run, so the run itself is left as it was.
+
+       Onboarding  counts only if Confirm Order was pressed
+                   (run.confirmed.onboarding); otherwise every slot is
+                   taken as empty, which scores 0.
+       Explore     every question asked counts: asking is final the moment
+                   it is clicked (it spends a request and cannot be undone).
+       Assign      a day's Assign counts only if Confirm Assignments was
+                   pressed (run.confirmed.assign[day]). Otherwise it scores
+                   0, item by item: people left where they started would
+                   otherwise earn placement and reason points for nothing.
+       Support     every answer chosen counts: it is final once clicked.
+       Reflect     a day's Reflect counts only if Complete Reflect was
+                   pressed (run.confirmed.reflect[day]); otherwise its
+                   choices are taken as not made, which scores 0.
+       Late        no answer can be late any more: every late mark is
+                   cleared (none is set after 0:00, as the game takes no
+                   more answers then; this only makes sure).
+     Days never reached have nothing confirmed and score 0 throughout.
+     ====================================================================== */
+  function markRunTimeUp(content, run) {
+    var confirmed = (run && run.confirmed) || {};
+    var cut = JSON.parse(JSON.stringify(run || {}));
+    cut.late = {};
+    if (!confirmed.onboarding && cut.onboarding && cut.onboarding.order) {
+      cut.onboarding.order = cut.onboarding.order.map(function () { return null; });
+    }
+    var assignNotConfirmed = [];
+    for (var d = 0; d < content.days.length; d++) {
+      var dr = cut.days && cut.days[d];
+      if (!dr) continue;
+      dr.late = {};
+      if (!(confirmed.assign && confirmed.assign[d])) {
+        assignNotConfirmed[d] = true;
+        dr.assignment = {};
+        dr.reasons = {};
+        dr.reasonTo = {};
+      }
+      if (!(confirmed.reflect && confirmed.reflect[d])) dr.reflect = {};
+    }
+
+    var out = markRun(content, cut);
+
+    for (d = 0; d < out.days.length; d++) {
+      var a = out.days[d].assign;
+      if (!a || !assignNotConfirmed[d]) continue;
+      for (var i = 0; i < a.items.length; i++) {
+        var it = a.items[i];
+        it.pointsPlace = 0; it.pointsPair = 0; it.pointsReason = 0; it.points = 0;
+        it.late = false;
+      }
+      a.score = 0;
+    }
+
+    /* The totals and the standing again, worked out as markRun does. */
+    var totals = { explore: [0, 0], assign: [0, 0], support: [0, 0], reflect: [0, 0] };
+    for (d = 0; d < out.days.length; d++) {
+      for (var k in totals) if (out.days[d][k]) { totals[k][0] += out.days[d][k].score; totals[k][1] += out.days[d][k].of; }
+    }
+    out.phaseTotals = {
+      onboarding: { score: out.onboarding.score, of: out.onboarding.of },
+      explore: { score: points(totals.explore[0]), of: points(totals.explore[1]) },
+      assign: { score: points(totals.assign[0]), of: points(totals.assign[1]) },
+      support: { score: points(totals.support[0]), of: points(totals.support[1]) },
+      reflect: { score: points(totals.reflect[0]), of: points(totals.reflect[1]) }
+    };
+    var bench = content.benchmark;
+    if (bench) {
+      out.weighted = weightedScore(out.phaseTotals, bench.phase_weights);
+      out.percentile = percentile(out.weighted, bench);
+      out.decile = decileOf(out.percentile);
+      out.topShare = 100 - out.percentile;
+      out.zone = zoneOf(out.percentile, bench.zones);
+    }
+    out.timeUp = true;
+    return out;
+  }
+
   /* The weighted score out of 100, to one decimal place.
        weighted = 100 x sum(weight x score/of) / sum(weight)
      over the phases that exist in this content. Dividing by the weights
@@ -410,6 +494,7 @@ var MARKING = (function () {
     reasonHonest: reasonHonest,
     moodCues: moodCues,
     markRun: markRun,
+    markRunTimeUp: markRunTimeUp,
     weightedScore: weightedScore,
     percentile: percentile,
     decileOf: decileOf,

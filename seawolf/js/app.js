@@ -31,6 +31,8 @@
      7. Drawing: each screen
      8. The results screen, printing and the CSV file
      9. Clicks, changes and keyboard-free interaction
+    10. When the clock runs out (free test, round 5b, 18 Dec 2026): the game
+        ends at 0:00. A run finished in time is marked exactly as before.
    ========================================================================== */
 
 (function () {
@@ -353,6 +355,7 @@
     if (!state.timer.running) return;
     state.timer.secondsLeft -= 1;
     paintTimer();
+    if (state.timer.secondsLeft <= 0) beginTimeUp();      /* round 5b */
   }, 1000);
 
   function startClock() {
@@ -367,7 +370,7 @@
     return Math.round(state.timer.secondsLeft / 60) + " min left";
   }
   function timerPaused() {
-    return !state.timer.running;
+    return !state.timer.running && !timeUp;   /* round 5b: not under "Time's up" */
   }
 
   /* Only the timer is redrawn each second, not the whole screen — redrawing
@@ -393,19 +396,23 @@
      ====================================================================== */
 
   function recordStep1(items) {
+    if (timeUp) return;                                   /* round 5b: no answer after 0:00 */
     answersFor(site()).step1 = { items: items, secondsLeft: secondsLeft() };
   }
   function recordStep2(microbeName, choice) {
+    if (timeUp) return;                                   /* round 5b: no answer after 0:00 */
     var given = answersFor(site());
     if (!given.step2) given.step2 = {};
     given.step2[microbeName] = { choice: choice, secondsLeft: secondsLeft() };
   }
   function recordStep3(microbeName) {
+    if (timeUp) return;                                   /* round 5b: no answer after 0:00 */
     var given = answersFor(site());
     if (!given.step3) given.step3 = [];
     given.step3.push({ microbe: microbeName, secondsLeft: secondsLeft() });
   }
   function recordStep4(names) {
+    if (timeUp) return;                                   /* round 5b: no answer after 0:00 */
     answersFor(site()).step4 = { microbes: names.slice(), secondsLeft: secondsLeft() };
   }
   /* Step 5 is asked on this site's screens but belongs to the PREVIOUS
@@ -413,6 +420,7 @@
      previous site so that the marked result reads the way the answer key
      is laid out. */
   function recordStep5(microbeName, choice) {
+    if (timeUp) return;                                   /* round 5b: no answer after 0:00 */
     var previous = sites()[state.siteIndex - 1];
     var given = answersFor(previous);
     if (!given.step5) given.step5 = {};
@@ -1645,6 +1653,7 @@
   }
 
   function restartGame() {
+    clearTimeUp();
     state.siteIndex = 0;
     state.answers = { startedAt: new Date().toISOString(), sites: {} };
     state.timer.secondsLeft = state.timer.total;
@@ -1967,6 +1976,136 @@
       shellFullscreen = !!data.on;          /* redraw only on a change: the button's icon follows */
       if (state) render();
     }
+  });
+
+  /* ======================================================================
+     10. WHEN THE CLOCK RUNS OUT (free test, round 5b; WK's ruling RF-D23)
+
+     At 0:00 the game takes no more answers, at once:
+       - whatever is open (the legend, a slider being dragged) is closed or
+         frozen, and the screen is frozen;
+       - the run is marked straight away. Every answer in this game is
+         recorded only by the button that confirms it (Step 1's Continue,
+         each microbe's Continue in Steps 2 and 5, each Step 3 pick, Step 4's
+         Submit), so the answers held at 0:00 are exactly the confirmed
+         ones. A step that was open but not confirmed, and every step and
+         site never reached, scores 0;
+       - one card shows over the game: "Time is up". Its button, or 30
+         seconds without a click, ends the game the way the last site's
+         Continue does: the marked result goes to the free test once.
+     Every click, key, drag and change outside that card is stopped before
+     the game's own handlers see it, and the game behind it is made inert.
+     No answer can be "late" any more: the result carries 0 late answers and
+     the time used is the whole time limit.
+
+     The card's words are looked up in data/sites.json "labels" first
+     (time_up_heading, time_up_text, time_up_button); Sea Wolf's data is not
+     changed this round (WK's ruling RF-D22), so the words below are used.
+     ====================================================================== */
+  var TIME_UP_AUTO_MS = 30000;
+  var timeUp = null;      /* null while the clock runs; an object once it has run out */
+
+  /* A new run (Restart on the game's own results page, outside the free test
+     page) starts with the clock's end forgotten, so that run ends at 0:00 too
+     (checker's finding 1, round 5b). */
+  function clearTimeUp() {
+    if (timeUp && timeUp.auto) clearTimeout(timeUp.auto);
+    timeUp = null;
+    var layer = document.getElementById('time-up-layer');
+    if (layer) layer.parentNode.removeChild(layer);
+    app.removeAttribute('inert');
+    app.removeAttribute('aria-hidden');
+  }
+
+  function beginTimeUp() {
+    if (timeUp || !state.timer.everStarted) return;
+    if (["step1", "step2", "step34", "step5"].indexOf(state.phase) === -1) return;
+    state.timer.running = false;
+    state.timer.secondsLeft = 0;
+    state.ui.legendOpen = false;
+    state.ui.confirmRestart = false;
+    notePhase("end:" + site().id);                      /* Free test, shell mode */
+    /* Marked now, so that nothing after this moment can change it. */
+    var result = MARKING.markGame(state.data, state.files, state.answers);
+    result.timeUp = true;
+    timeUp = { at: Date.now(), finished: false, auto: null, result: result };
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    render();
+    showTimeUpCard();
+  }
+
+  function showTimeUpCard() {
+    var layer = document.createElement("div");
+    layer.id = "time-up-layer";
+    layer.innerHTML = '<div class="modal-backdrop time-up-backdrop">' +
+      '<div class="modal modal-ask time-up-card" role="alertdialog" aria-modal="true" ' +
+          'aria-labelledby="time-up-heading" aria-describedby="time-up-text">' +
+        '<div class="modal-body"><h2 id="time-up-heading">' + esc(label("time_up_heading", "Time is up")) + '</h2>' +
+        '<p id="time-up-text">' + esc(label("time_up_text", "Your answers so far are counted. Anything you had not answered scores no points.")) + '</p></div>' +
+        '<div class="modal-actions"><button class="btn" type="button" id="time-up-finish">' +
+          esc(label("time_up_button", "Finish")) + '</button></div>' +
+      '</div></div>';
+    document.body.appendChild(layer);
+    app.setAttribute("inert", "");
+    app.setAttribute("aria-hidden", "true");
+    var button = document.getElementById("time-up-finish");
+    button.addEventListener("click", function (e) { e.preventDefault(); finishTimeUp(); });
+    try { button.focus(); } catch (e) { /* nothing */ }
+    timeUp.auto = setTimeout(finishTimeUp, TIME_UP_AUTO_MS);
+  }
+
+  function finishTimeUp() {
+    if (!timeUp || timeUp.finished) return;
+    timeUp.finished = true;
+    clearTimeout(timeUp.auto);
+    var layer = document.getElementById("time-up-layer");
+    if (layer) layer.parentNode.removeChild(layer);
+    app.removeAttribute("inert");
+    app.removeAttribute("aria-hidden");
+    state.result = timeUp.result;
+    state.ui.openSites = {};
+    state.ui.openSites[String(sites()[0].id)] = true;
+    if (SHELL) {
+      try {
+        window.parent.postMessage({
+          type: "mock-game-finished", game: CONFIG.mockGameId,
+          result: state.result, content: { data: state.data, files: state.files },
+          timeLeftSeconds: 0, timeLimitSeconds: state.timer.total,
+          finished: false, timeUp: true, phaseMarks: phaseMarks,
+          siteLabels: sites().map(function (s) {
+            return { id: s.id, label: MARKING.siteLabel(s), next: MARKING.nextSiteLabel(s) };
+          }),
+          returnLabel: MARKING.RETURN
+        }, location.origin);
+      } catch (e) {
+        postToShell({ type: "mock-error", game: CONFIG.mockGameId,
+                      errors: ["The result could not be sent to the free test page (" + (e && e.message ? e.message : e) + ")."] });
+      }
+      state.phase = "saved";
+      render();
+      return;
+    }
+    state.phase = "results";
+    render();
+  }
+
+  /* Stops every way of answering once the clock has run out, before the
+     game's own handlers (they listen further down, on the page). The
+     card's own button is the one thing left working. */
+  function lockAfterTimeUp(event) {
+    if (!timeUp || timeUp.finished) return;
+    var layer = document.getElementById("time-up-layer");
+    var t = event.target;
+    if (layer && t && t.nodeType === 1 && layer.contains(t)) return;
+    event.stopImmediatePropagation();
+    if (event.cancelable) event.preventDefault();
+  }
+  ["click", "dblclick", "auxclick", "contextmenu", "mousedown", "mouseup",
+   "pointerdown", "pointermove", "pointerup", "pointercancel",
+   "touchstart", "touchmove", "touchend", "keydown", "keypress", "keyup",
+   "beforeinput", "input", "change", "submit", "paste", "cut", "toggle",
+   "dragstart", "dragenter", "dragover", "drop"].forEach(function (type) {
+    window.addEventListener(type, lockAfterTimeUp, { capture: true, passive: false });
   });
 
   boot();

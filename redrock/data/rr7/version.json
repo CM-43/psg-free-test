@@ -81,6 +81,11 @@
       "text": "Your answers will be lost.",
       "back": "Cancel",
       "go": "Restart"
+    },
+    "time_up": {
+      "title": "Time is up",
+      "text": "Your answers so far are counted. Anything you had not answered scores no points.",
+      "go": "Finish"
     }
   },
   "warnings": {

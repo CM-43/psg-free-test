@@ -1,5 +1,7 @@
 /* ==========================================================================
-   SUSTAINABLE FUTURES LAB — CONTENT FILE v2 (scenario: Tarrow Wood, for the free test)
+   SUSTAINABLE FUTURES LAB — CONTENT FILE v3 (scenario: Tarrow Wood, for the free test)
+   v3, 18 Dec 2026: onboarding questions listed in a mixed order; Elena's Day 2
+   request, Hana's Day 1 option a and Yusuf's Day 2 request reworded (round 5b).
 
    EVERYTHING THE CANDIDATE READS, AND EVERY NUMBER THAT SHAPES THE GAME,
    IS IN THIS FILE. Read EDITING-GUIDE.md before changing it.
@@ -301,15 +303,9 @@ window.SFL_CONTENT = {
     rank_heading: "Prioritize Your Onboarding Brief",
     rank_instruction: "Your brief will answer the four questions below. Choose the order you want them answered in, from first to last.",
     brief_heading: "Onboarding Brief",
+    // Listed in a mixed order on purpose: the game shows the questions in the
+    // order of this list, so the right order must not be the list's order (v3).
     questions: [
-      { id: "ob-goal", recommended_position: 1,
-        text: "What is this project trying to achieve, and by when?",
-        answer: "The Lab must find out why the bats are disappearing and keep their roost trees safe until the young can fly, in about two weeks. The team works at four Workstations: the Grove, the Pond, the Gate and the Roost.",
-        why: "Start with the goal and the deadline: every later choice is measured against them." },
-      { id: "ob-causes", recommended_position: 2,
-        text: "What could be causing the problem, and what has been checked so far?",
-        answer: "The team is looking at three possible causes: bright new lamps at the edge of the wood, fewer insects over the ponds, and a sickness in the old oaks. So far there is no proof for any of the three.",
-        why: "Next, what is known about the problem and what is still open, so that nobody repeats work or jumps to a cause." },
       { id: "ob-people", recommended_position: 3,
         text: "Who is on the team, and who outside the Lab is involved?",
         answer: "Your team: Elena (Forest Ecologist), Yusuf (Zoologist), Hana (Insect Biologist) and Oskar (Forester). Outside the Lab, the village owns the wood, a timber company cuts trees in it, and walkers and a village bat group use it every week.",
@@ -317,7 +313,15 @@ window.SFL_CONTENT = {
       { id: "ob-role", recommended_position: 4,
         text: "What will I decide each day as Team Leader?",
         answer: "Every day you choose what to ask, where each Researcher works and how to answer their requests for advice. Before the day ends, you also say how you think each of them feels.",
-        why: "Your own decisions come last: you can only make them well once you know the goal, the problem and the people." }
+        why: "Your own decisions come last: you can only make them well once you know the goal, the problem and the people." },
+      { id: "ob-goal", recommended_position: 1,
+        text: "What is this project trying to achieve, and by when?",
+        answer: "The Lab must find out why the bats are disappearing and keep their roost trees safe until the young can fly, in about two weeks. The team works at four Workstations: the Grove, the Pond, the Gate and the Roost.",
+        why: "Start with the goal and the deadline: every later choice is measured against them." },
+      { id: "ob-causes", recommended_position: 2,
+        text: "What could be causing the problem, and what has been checked so far?",
+        answer: "The team is looking at three possible causes: bright new lamps at the edge of the wood, fewer insects over the ponds, and a sickness in the old oaks. So far there is no proof for any of the three.",
+        why: "Next, what is known about the problem and what is still open, so that nobody repeats work or jumps to a cause." }
     ]
   },
 
@@ -454,7 +458,7 @@ window.SFL_CONTENT = {
         { id: "d1-s3", person: "hana", reveals_mood: true,   // "I'm sure it is a bark beetle" = Confident
           message: "I'm sure it is a bark beetle: I found the same tiny holes on four oaks this morning. The quickest proof is to cut a strip of bark from one of them. But the oaks belong to the village, whose council looks after them.\n\nHow should I go ahead?",
           options: [
-            { id: "a", tier: "weak", text: "Cut a small strip today from the oak that is already dying, and send the council a note this morning to say what you are doing and why it matters.",
+            { id: "a", tier: "weak", text: "Cut a small strip today from an oak that is already dying, and send the council a note this morning to say what you are doing and why it matters.",
               why: "Quick, but it leaves the council out of the decision: the trees are the village's, and it is told, not asked." },
             { id: "b", tier: "recommended", text: "Show a council member the holes today, explain what one small strip of bark would prove, and agree with them which tree to cut it from and when.",
               why: "Brings the owners in before anything is cut, and still gets the proof quickly." }
@@ -540,8 +544,8 @@ window.SFL_CONTENT = {
       start_assignment: { grove: ["elena"], pond: ["hana"], gate: ["oskar"], roost: ["yusuf"] },
       support_groups: [["d2-s1"], ["d2-s2", "d2-s3"], ["d2-s4"]],   // one, then two together, then one
       support: [
-        { id: "d2-s1", person: "elena", reveals_mood: true,   // "My work is in good order today ... nothing is waiting" = Balanced
-          message: "My work is in good order today: both surveys are up to date and nothing is waiting. But my first report names only the Lab, and half the bat counts in it were made by the village bat group. It goes to the council on Friday.\n\nWhat should I do before then?",
+        { id: "d2-s1", person: "elena", reveals_mood: true,   // "My work feels well balanced today" = Balanced
+          message: "My work feels well balanced today: both surveys are up to date and nothing is waiting. But my first report names only the Lab, and half the bat counts in it were made by the village bat group. It goes to the council on Friday.\n\nWhat should I do before then?",
           options: [
             { id: "a", tier: "acceptable", text: "Add a line at the end of the report thanking the village bat group for its help with the bat counts, and send it to the council on Friday as planned.",
               why: "Gives credit, but the group never sees how its counts were used." },
@@ -571,7 +575,7 @@ window.SFL_CONTENT = {
               why: "Stops the harm today and turns two willing helpers into useful ones." }
           ] },
         { id: "d2-s4", person: "yusuf", reveals_mood: false,
-          message: "The café beside the wood has put two bright lamps over its car park. Since then, my recorders show no bats on the path beside it, which leads to the largest pond. The owner says a customer fell there in the dark last month.\n\nHow should I raise this with her?",
+          message: "The café beside the wood has put two bright lamps over its car park. Since then, my recorders show no bats on the path beside it, which leads to the largest pond. The owner says a customer fell in the car park in the dark last month.\n\nHow should I raise this with her?",
           options: [
             { id: "a", tier: "recommended", text: "Show her what the recorders found, ask what the lamps must do for her customers, and look together for a change, such as shaded lamps, that keeps both people and bats safe.",
               why: "Shares the evidence, hears what she needs and looks for an answer that works for both." },
@@ -587,7 +591,7 @@ window.SFL_CONTENT = {
         options: [ { id: "low", label: "Unbalanced" }, { id: "mid", label: "Neutral" }, { id: "high", label: "Balanced" } ],   // Day 2 words (the real game's words)
         moods: { elena: "high", yusuf: "mid", hana: "mid", oskar: "low" },
         why: {
-          elena: "Elena's Support request began \"My work is in good order today\", with both surveys up to date and nothing waiting: her work was in balance.",
+          elena: "Elena's Support request began \"My work feels well balanced today\", with both surveys up to date and nothing waiting: her work was in balance.",
           yusuf: "If you asked Yusuf in Explore, he said today was a normal day for him. His Support request did not show how he felt.",
           hana: "Hana could not be asked today, and her request did not show how she felt.",
           oskar: "Oskar's Support request began \"I can't be in three places at once\". If you asked him in Explore, he said he was pulled in three directions."

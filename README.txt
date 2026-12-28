@@ -1,5 +1,5 @@
-THE FREE TEST: GAME FILES
-=========================
+THE FREE TEST: GAME FILES, VERSION 3 (18 Dec 2026)
+==================================================
 Shown inside a page of psgsecrets.com. Plain files, served by GitHub Pages.
 
 index.html, shell.js, shell.css   the frame with the three game cards
@@ -10,3 +10,5 @@ tools/check-sfl-content.js        a check for the Sustainable Futures Lab conten
 
 The Sustainable Futures Lab content is one file: sfl/data/sfl-free/content.js
 Until it is there, the frame shows that game as "Coming soon".
+
+Version 3 (18 Dec 2026): each game ends when its clock runs out; only answers confirmed in time count.

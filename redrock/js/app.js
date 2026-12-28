@@ -33,6 +33,10 @@
      - typing in an answer box, which writes to state and leaves the page be;
      - the calculator, which refreshes its own three parts.
 
+   FREE TEST, ROUND 5B (18 Dec 2026): when the clock runs out the game
+   ends. See "WHEN THE CLOCK RUNS OUT" below. A run finished in time is
+   marked exactly as before.
+
    NO BROWSER STORAGE ANYWHERE. None of the browser's own places to keep
    things between pages is used, and none may be added. The old Redrock
    passed the timer, the journal and every answer between nineteen pages
@@ -160,6 +164,13 @@
       report: { written: {}, chart: null, grid: {} },
       cases: { current: 1, answers: {}, journals: {}, tutorialShown: false, done: {} },
       reached: { analysis: false, report: false, cases: false },
+      /* Round 5b: a copy of each answer at the moment its own button
+         confirmed it (Move forward on a question, Move to next section on
+         each Report page, Move forward on a case). Read only when the clock
+         runs out (timeUpAnswers); a run finished in time is marked from the
+         answers as they stand, as before. The Investigation's two
+         photographs above are its confirmations. */
+      confirmed: { analysis: {}, written: null, chart: null, grid: null, cases: {} },
       ui: {
         popup: null,
         investigationTab: null,
@@ -264,6 +275,7 @@
       checkWarnings();
     }
     refreshClock();
+    if (state.timer.secondsLeft <= 0) beginTimeUp();      /* round 5b */
   }
 
   function checkWarnings() {
@@ -2948,6 +2960,10 @@
       if (String(state.journal[i].id).indexOf('ans:') === 0) insertAt = i + 1;
     }
     var boxes = questions[index].boxes;
+    /* Round 5b: this question's answers are now confirmed. */
+    for (i = 0; i < boxes.length; i++) {
+      state.confirmed.analysis[boxes[i].id] = copyOf(state.analysis.answers[boxes[i].id]);
+    }
     for (i = 0; i < boxes.length; i++) {
       var leaf = state.analysis.answers[boxes[i].id];
       if (leaf && !isBlank(leaf.value)) {
@@ -2997,6 +3013,12 @@
   }
 
   function nextCase() {
+    /* Round 5b: this case's answer is now confirmed. */
+    var confirmedCase = copyOf(state.cases.answers[state.cases.current]) || {};
+    if (state.cases.journals[state.cases.current]) {
+      confirmedCase.journal = state.cases.journals[state.cases.current].map(function (e) { return e.id; });
+    }
+    state.confirmed.cases[state.cases.current] = confirmedCase;
     state.cases.done[state.cases.current] = true;
     /* Finishing a case discards its calculator history and its line; the next
        case with a calculator starts empty (rules 6.6 and 6.7 v1.2). */
@@ -3072,7 +3094,10 @@
       });
     } else if (state.phase === 'report_written') {
       openPopup('next_section', {
-        onGo: function () { state.phase = 'report_graph'; render(); }
+        onGo: function () {
+          state.confirmed.written = copyOf(state.report.written);   /* round 5b */
+          state.phase = 'report_graph'; render();
+        }
       });
     } else if (state.phase === 'report_graph') {
       /* Nothing is chosen until the candidate reaches this page, so the
@@ -3082,10 +3107,18 @@
         state.report.chart = stamp(state.content.report.chart['default']);
       }
       openPopup(popupKey('next_section_graph', 'next_section'), {
-        onGo: function () { state.phase = 'report_visual'; render(); }
+        onGo: function () {
+          state.confirmed.chart = copyOf(state.report.chart);        /* round 5b */
+          state.phase = 'report_visual'; render();
+        }
       });
     } else if (state.phase === 'report_visual') {
-      openPopup(popupKey('complete_report', 'next_section'), { onGo: goCases });
+      openPopup(popupKey('complete_report', 'next_section'), {
+        onGo: function () {
+          state.confirmed.grid = copyOf(state.report.grid);          /* round 5b */
+          goCases();
+        }
+      });
     } else if (state.phase === 'cases') {
       var lastCase = state.cases.current >= state.content.cases.cases.length;   /* as nextCase() decides */
       openPopup(lastCase ? popupKey('finish', 'next_case') : 'next_case', { onGo: nextCase });
@@ -3258,6 +3291,7 @@
         pauses: true,
         onGo: function () {
           var content = state.content;
+          clearTimeUp();
           state = freshRun(content);
           state.timer.running = false;
           render();
@@ -3266,6 +3300,7 @@
     },
     'restart-now': function () {
       var content = state.content;
+      clearTimeUp();
       state = freshRun(content);
       render();
     },
@@ -3542,6 +3577,176 @@
   window.addEventListener('resize', checkSize);
   window.addEventListener('resize', fitBesideJournal);
   document.addEventListener('fullscreenchange', function () { if (state) render(); });
+
+  /* ====================================================================== *
+   * WHEN THE CLOCK RUNS OUT (free test, round 5b; WK's ruling RF-D23)
+   *
+   * At 0:00 the game takes no more answers, at once:
+   *   - whatever is open (a popup, the time warning, a journal title being
+   *     renamed, a drag in progress) is closed, and the screen is frozen;
+   *   - the run is marked straight away from what was CONFIRMED before 0:00,
+   *     each part by its own button:
+   *       Investigation  the journal as photographed at "Move to Analysis"
+   *                      (first visit) and at "Move to Report" (return
+   *                      visits). Never left the Investigation: 0.
+   *       Analysis       each question as it stood at its "Move forward".
+   *       Report         each page as it stood at its "Move to next
+   *                      section" (the chart: the last time it was moved on
+   *                      from).
+   *       Cases          each case as it stood at its "Move forward".
+   *     Whatever was open but not confirmed, and everything never reached,
+   *     scores 0;
+   *   - one card shows over the game: "Time is up". Its button, or 30
+   *     seconds without a click, ends the game the way Finish Study does:
+   *     the marked result goes to the free test once.
+   * Every click, key, drag and change outside that card is stopped before
+   * the game's own handlers see it, and the game behind it is made inert.
+   * No answer can be "late" any more: the result carries 0 late answers and
+   * the time used is the whole time limit.
+   *
+   * The card's words come from the content (version.json, popups.time_up:
+   * title, text, go), with the same words below if the content lacks them.
+   * ====================================================================== */
+  var TIME_UP_AUTO_MS = 30000;
+  var timeUp = null;      /* null while the clock runs; an object once it has run out */
+
+  /* A new run (Restart on the game's own results page, outside the free test
+     page) starts with the clock's end forgotten, so that run ends at 0:00 too
+     (checker's finding 1, round 5b). */
+  function clearTimeUp() {
+    if (timeUp && timeUp.auto) clearTimeout(timeUp.auto);
+    timeUp = null;
+    var layer = document.getElementById('time-up-layer');
+    if (layer) layer.parentNode.removeChild(layer);
+    app.removeAttribute('inert');
+    app.removeAttribute('aria-hidden');
+  }
+
+  function copyOf(value) {
+    return (value === undefined || value === null) ? value : JSON.parse(JSON.stringify(value));
+  }
+
+  function timeUpAnswers() {
+    var inv = state.investigation;
+    var finalIds = inv.finalIds !== null ? inv.finalIds
+                 : (inv.firstPassIds !== null ? inv.firstPassIds : []);
+    var firstPassIds = inv.firstPassIds !== null ? inv.firstPassIds : finalIds;
+    var firstPass = {};
+    for (var f = 0; f < firstPassIds.length; f++) firstPass[firstPassIds[f]] = true;
+    var returnVisit = finalIds.filter(function (id) { return !firstPass[id]; });
+    var c = state.confirmed;
+    return {
+      investigation: { journal: finalIds.slice(), return_visit: returnVisit },
+      analysis: copyOf(c.analysis) || {},
+      report: { written: copyOf(c.written) || {}, chart: copyOf(c.chart), grid: copyOf(c.grid) || {} },
+      cases: copyOf(c.cases) || {}
+    };
+  }
+
+  function timeUpWords() {
+    var p = (state.content.version.popups || {}).time_up || {};
+    return {
+      title: p.title || 'Time is up',
+      text: p.text || 'Your answers so far are counted. Anything you had not answered scores no points.',
+      go: p.go || 'Finish'
+    };
+  }
+
+  function beginTimeUp() {
+    if (timeUp || !state || !state.timer.everStarted) return;
+    if (state.phase === 'results' || state.phase === 'saved' || state.phase === 'start' || state.phase === 'login') return;
+    state.timer.running = false;
+    state.timer.paused = false;
+    state.timer.secondsLeft = 0;
+    /* Every popup, notice and half-made change closes; a drag is dropped. */
+    state.ui.popup = null;
+    popupActions = {};
+    if (warningHandle) clearTimeout(warningHandle);
+    state.ui.warning = null;
+    state.ui.editingTitle = null;
+    carrying = null;
+    if (touch && touch.ghost && touch.ghost.parentNode) touch.ghost.parentNode.removeChild(touch.ghost);
+    touch = null;
+    /* Marked now, so that nothing after this moment can change it. */
+    var result = M.markGame(state.content, timeUpAnswers());
+    result.finished = false;
+    result.timeUp = true;
+    timeUp = { at: Date.now(), finished: false, auto: null, result: result };
+    notePhase('end');                                   /* Free test, shell mode */
+    render();
+    var dragging = document.querySelectorAll('.is-dragging');
+    for (var i = 0; i < dragging.length; i++) dragging[i].classList.remove('is-dragging');
+    clearDropHighlights();
+    showTimeUpCard();
+  }
+
+  function showTimeUpCard() {
+    var w = timeUpWords();
+    var layer = document.createElement('div');
+    layer.id = 'time-up-layer';
+    layer.innerHTML = '<div class="modal-backdrop time-up-backdrop" role="alertdialog" aria-modal="true" ' +
+        'aria-labelledby="time-up-heading" aria-describedby="time-up-text">' +
+      '<div class="modal time-up-card">' +
+        '<div class="modal-body"><h2 id="time-up-heading">' + esc(w.title) + '</h2>' +
+        '<p id="time-up-text">' + textToHtml(w.text) + '</p></div>' +
+        '<div class="modal-actions"><button class="btn" type="button" id="time-up-finish">' + esc(w.go) + '</button></div>' +
+      '</div></div>';
+    document.body.appendChild(layer);
+    app.setAttribute('inert', '');
+    app.setAttribute('aria-hidden', 'true');
+    var button = byId('time-up-finish');
+    button.addEventListener('click', function (e) { e.preventDefault(); finishTimeUp(); });
+    try { button.focus(); } catch (e) { /* nothing */ }
+    timeUp.auto = setTimeout(finishTimeUp, TIME_UP_AUTO_MS);
+  }
+
+  function finishTimeUp() {
+    if (!timeUp || timeUp.finished) return;
+    timeUp.finished = true;
+    clearTimeout(timeUp.auto);
+    var layer = byId('time-up-layer');
+    if (layer) layer.parentNode.removeChild(layer);
+    app.removeAttribute('inert');
+    app.removeAttribute('aria-hidden');
+    state.result = timeUp.result;
+    if (SHELL) {
+      try {
+        window.parent.postMessage({
+          type: 'mock-game-finished', game: CONFIG.mockGameId,
+          result: state.result, content: state.content,
+          timeLeftSeconds: 0, timeLimitSeconds: state.timer.total,
+          finished: false, timeUp: true, phaseMarks: phaseMarks
+        }, location.origin);
+      } catch (e) {
+        postToShell({ type: 'mock-error', game: CONFIG.mockGameId,
+                      errors: ['The result could not be sent to the free test page (' + (e && e.message ? e.message : e) + ').'] });
+      }
+      state.phase = 'saved';
+      render();
+      return;
+    }
+    state.phase = 'results';
+    render();
+  }
+
+  /* Stops every way of answering once the clock has run out, before the
+     game's own handlers (they listen further down, on the document). The
+     card's own button is the one thing left working. */
+  function lockAfterTimeUp(event) {
+    if (!timeUp || timeUp.finished) return;
+    var layer = byId('time-up-layer');
+    var t = event.target;
+    if (layer && t && t.nodeType === 1 && layer.contains(t)) return;
+    event.stopImmediatePropagation();
+    if (event.cancelable) event.preventDefault();
+  }
+  ['click', 'dblclick', 'auxclick', 'contextmenu', 'mousedown', 'mouseup',
+   'pointerdown', 'pointermove', 'pointerup', 'pointercancel',
+   'touchstart', 'touchmove', 'touchend', 'keydown', 'keypress', 'keyup',
+   'beforeinput', 'input', 'change', 'submit', 'paste', 'cut', 'focusout',
+   'dragstart', 'dragenter', 'dragover', 'dragleave', 'drop', 'dragend'].forEach(function (type) {
+    window.addEventListener(type, lockAfterTimeUp, { capture: true, passive: false });
+  });
 
   /* ====================================================================== *
    * STARTING UP

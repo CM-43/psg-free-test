@@ -13,6 +13,10 @@
    Parts marked "KEPT FROM V1" are the v1 code moved across unchanged
    (login, clock, fullscreen, window size, dragging, percentile card,
    results blocks, CSV file, start-up).
+
+   Free test, round 5b (18 Dec 2026): when the clock runs out the game ends.
+   See "WHEN THE CLOCK RUNS OUT" below. A run finished in time is marked
+   exactly as before.
    ========================================================================== */
 (function () {
   'use strict';
@@ -176,7 +180,14 @@
       run: {
         onboarding: { order: c.onboarding.questions.map(function () { return null; }) },
         days: days,
-        late: {}
+        late: {},
+        /* Round 5b: which stages were confirmed with their own button
+           (Confirm Order, Confirm Assignments, Complete Reflect). Read only
+           when the clock runs out (MARKING.markRunTimeUp); a run finished in
+           time is marked by MARKING.markRun, which never looks at it. */
+        confirmed: { onboarding: false,
+                     assign: c.days.map(function () { return false; }),
+                     reflect: c.days.map(function () { return false; }) }
       },
       result: null
     };
@@ -207,6 +218,7 @@
     var elapsed = (Date.now() - state.timer.startedAt) / 1000;
     state.timer.left = Math.max(0, state.timer.total - elapsed);
     paintTimer();
+    if (state.timer.left <= 0) beginTimeUp();          /* round 5b */
   }, 1000);
 
   function ringOffset() {
@@ -1205,6 +1217,7 @@
       else if (s.screen === 'rank') {
         if (!state.run.onboarding.order.every(function (x) { return !!x; })) return;
         markLate(null, 'onboarding');
+        state.run.confirmed.onboarding = true;            /* round 5b */
         state.ui.selected = null;
         state.ui.panel = null;
         s.screen = 'brief';
@@ -1224,6 +1237,7 @@
     if (ph === 'reflect') {
       if (!reflectComplete()) return;
       markLate(dr, 'reflect');
+      state.run.confirmed.reflect[state.step.day] = true;   /* round 5b */
       nextPhase();
       return;
     }
@@ -1241,6 +1255,7 @@
   function finishAssign() {
     state.ui.unmovedAsked = false;
     markLate(currentDayRun(), 'assign');
+    state.run.confirmed.assign[state.step.day] = true;      /* round 5b */
     clearScreenUi();
     state.step.screen = 'done';
   }
@@ -1311,6 +1326,7 @@
   }
 
   function restartRun() {
+    clearTimeUp();
     var c = state.content, loggedIn = state.loggedIn;
     state = freshRun(c);
     state.loggedIn = loggedIn;
@@ -1513,6 +1529,151 @@
   }
   document.addEventListener('pointerup', function (e) { endDrag(e, false); });
   document.addEventListener('pointercancel', function (e) { endDrag(e, true); });
+
+  /* ====================================================================== *
+   * WHEN THE CLOCK RUNS OUT (free test, round 5b; WK's ruling RF-D23)
+   *
+   * At 0:00 the game takes no more answers, at once:
+   *   - whatever is open (a card on the map, Notes, Help, a time warning, a
+   *     hint, a drag in progress) is closed, and the screen is frozen;
+   *   - the run is marked straight away from what was CONFIRMED before 0:00
+   *     (MARKING.markRunTimeUp): a question asked in Explore and an answer
+   *     chosen in Support count, because each is final the moment it is
+   *     clicked; Onboarding, a day's Assign and a day's Reflect count only if
+   *     their own button (Confirm Order, Confirm Assignments, Complete
+   *     Reflect) was pressed in time. Everything else scores 0;
+   *   - one card shows over the game: "Time is up". Its button, or 30
+   *     seconds without a click, ends the game the way "Finish" does at the
+   *     end of a run in time: the marked result goes to the free test once.
+   * Every click, key, drag and change outside that card is stopped before
+   * the game's own handlers see it, and the game behind it is made inert.
+   * No answer can be "late" any more: the result carries 0 late answers and
+   * the time used is the whole time limit.
+   *
+   * The card's words are looked up in the content's labels first
+   * (time_up_heading, time_up_text, time_up_button), so the content
+   * project can change them; the content file of this round does not carry
+   * them (its v3 changes four sentences only), so the words below are used.
+   * ====================================================================== */
+  var TIME_UP_AUTO_MS = 30000;
+  var timeUp = null;      /* null while the clock runs; an object once it has run out */
+
+  /* A new run (Restart on the game's own results page, outside the free test
+     page) starts with the clock's end forgotten, so that run ends at 0:00 too
+     (checker's finding 1, round 5b). */
+  function clearTimeUp() {
+    if (timeUp && timeUp.auto) clearTimeout(timeUp.auto);
+    timeUp = null;
+    var layer = document.getElementById('time-up-layer');
+    if (layer) layer.parentNode.removeChild(layer);
+    app.removeAttribute('inert');
+    app.removeAttribute('aria-hidden');
+  }
+
+  function clockRanOut() {
+    if (!state || state.phase !== 'game' || !state.timer.running || !state.timer.everStarted) return false;
+    return state.timer.total - (Date.now() - state.timer.startedAt) / 1000 <= 0;
+  }
+
+  function beginTimeUp() {
+    if (timeUp || !state || state.phase !== 'game') return;
+    notePhase('end');                                   /* Free test, shell mode */
+    state.timer.running = false;
+    state.timer.left = 0;
+    /* A drag in progress is dropped where it started. */
+    if (drag) {
+      if (drag.ghost) drag.ghost.remove();
+      if (drag.el) drag.el.classList.remove('is-dragging');
+      if (drag.over) drag.over.classList.remove('is-over');
+      drag = null;
+    }
+    renderAfterDrag = false;
+    suppressClick = false;
+    clearTimeout(hintTimer);
+    /* Every card, panel, popup, warning and hint closes. */
+    state.ui.modal = null;
+    state.ui.dialog = null;
+    state.ui.panel = null;
+    state.ui.selected = null;
+    state.ui.hint = '';
+    state.ui.warningOpen = null;
+    state.ui.unmovedAsked = false;
+    /* Marked now, so that nothing after this moment can change it. */
+    timeUp = { at: Date.now(), finished: false, auto: null,
+               result: M.markRunTimeUp(content(), state.run) };
+    render();
+    showTimeUpCard();
+  }
+
+  function showTimeUpCard() {
+    var layer = document.createElement('div');
+    layer.id = 'time-up-layer';
+    layer.innerHTML = '<div class="modal-backdrop time-up-backdrop">' +
+      '<div class="modal time-up-card" role="alertdialog" aria-modal="true" aria-labelledby="time-up-heading" aria-describedby="time-up-text">' +
+        '<div class="modal-body"><h2 id="time-up-heading">' + esc(L('time_up_heading', null, 'Time is up')) + '</h2>' +
+        '<p id="time-up-text">' + esc(L('time_up_text', null, 'Your answers so far are counted. Anything you had not answered scores no points.')) + '</p></div>' +
+        '<div class="modal-actions"><button class="btn" type="button" id="time-up-finish">' +
+          esc(L('time_up_button', null, 'Finish')) + '</button></div>' +
+      '</div></div>';
+    document.body.appendChild(layer);
+    app.setAttribute('inert', '');
+    app.setAttribute('aria-hidden', 'true');
+    var button = byId('time-up-finish');
+    button.addEventListener('click', function (e) { e.preventDefault(); finishTimeUp(); });
+    try { button.focus(); } catch (e) { /* nothing */ }
+    timeUp.auto = setTimeout(finishTimeUp, TIME_UP_AUTO_MS);
+  }
+
+  function finishTimeUp() {
+    if (!timeUp || timeUp.finished) return;
+    timeUp.finished = true;
+    clearTimeout(timeUp.auto);
+    var layer = byId('time-up-layer');
+    if (layer) layer.parentNode.removeChild(layer);
+    app.removeAttribute('inert');
+    app.removeAttribute('aria-hidden');
+    state.result = timeUp.result;
+    if (SHELL) {
+      try {
+        window.parent.postMessage({
+          type: 'mock-game-finished', game: CONFIG.mockGameId,
+          result: state.result, content: content(),
+          timeLeftSeconds: 0, timeLimitSeconds: state.timer.total,
+          finished: false, timeUp: true, phaseMarks: phaseMarks
+        }, location.origin);
+      } catch (err) {
+        postToShell({ type: 'mock-error', game: CONFIG.mockGameId,
+                      errors: ['The result could not be sent to the free test page (' + (err && err.message ? err.message : err) + ').'] });
+      }
+      state.phase = 'saved';
+      render();
+      return;
+    }
+    state.phase = 'results';
+    window.scrollTo(0, 0);
+    render();
+  }
+
+  /* Stops every way of answering once the clock has run out, before the
+     game's own handlers (they listen further down, on the document). The
+     card's own button is the one thing left working. It also catches the
+     first click after 0:00 if it comes before the clock's next tick. */
+  function lockAfterTimeUp(event) {
+    if (!timeUp && clockRanOut()) beginTimeUp();
+    if (!timeUp || timeUp.finished) return;
+    var layer = byId('time-up-layer');
+    var t = event.target;
+    if (layer && t && t.nodeType === 1 && layer.contains(t)) return;
+    event.stopImmediatePropagation();
+    if (event.cancelable) event.preventDefault();
+  }
+  ['click', 'dblclick', 'auxclick', 'contextmenu', 'mousedown', 'mouseup',
+   'pointerdown', 'pointermove', 'pointerup', 'pointercancel',
+   'touchstart', 'touchmove', 'touchend', 'keydown', 'keypress', 'keyup',
+   'beforeinput', 'input', 'change', 'submit', 'paste', 'cut', 'drop',
+   'dragstart', 'dragenter', 'dragover'].forEach(function (type) {
+    window.addEventListener(type, lockAfterTimeUp, { capture: true, passive: false });
+  });
 
   /* ====================================================================== *
    * RESULTS
@@ -1839,7 +2000,7 @@
   });
 
   /* Test hook: lets an automated check read the state. Not used by the page. */
-  window.__sfl = { getState: function () { return state; } };
+  window.__sfl = { getState: function () { return state; }, getTimeUp: function () { return timeUp; } };
 
   boot();
 })();
