@@ -12,7 +12,7 @@
 window.FREE_TEST_SETTINGS = {
 
   /* The only web addresses this frame talks to. A page on any other address
-     that shows this frame gets no figures and cannot open a game. */
+     that shows this frame gets no figures and cannot mark a game as finished. */
   outer_addresses: ["https://psgsecrets.com"],
 
   /* One more address, for trying things out (for example a test copy of the
@@ -20,7 +20,9 @@ window.FREE_TEST_SETTINGS = {
      Leave it empty ("") when the free test is open to visitors. */
   test_address: "",
 
-  /* The three games, in the order they are played. */
+  /* The three games, in the order of their cards. A visitor may play them in
+     any order. The page around the frame names a game by its place in this
+     list (1, 2, 3), so do not change the order. */
   games: [
     { id: "rr-free",  folder: "redrock", title: "Redrock",  minutes: 35 },
     { id: "sw-free",  folder: "seawolf", title: "Sea Wolf", minutes: 30 },
@@ -35,14 +37,12 @@ window.FREE_TEST_SETTINGS = {
   words: {
     page_title: "Free test",
     heading: "The free test",
-    intro: "Three games: 35 + 30 + 30 minutes. Take a break between games if you like. Do not refresh or leave this page during a game: a game you have not finished is lost.",
-    game_number: "Game {n} of {total}",
+    intro: "Three games, in any order: 35, 30 and 30 minutes. Take a break between games if you like. Do not refresh or leave this page during a game: a game you have not finished is lost.",
+    game_number: "",   /* empty: no number, because any game may come first */
     minutes: "{n} minutes",
     start: "Start",
     completed: "Completed ✓",
     coming_soon: "Coming soon",
-    opens_after: "Opens after {game}",
-    waiting: "Opens when you continue",
     could_not_load: "This game could not load",
     try_again: "Try again",
     leave_warning: "Leave the free test? The game you are playing is not saved."

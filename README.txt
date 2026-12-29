@@ -1,4 +1,4 @@
-THE FREE TEST: GAME FILES, VERSION 3 (18 Dec 2026)
+THE FREE TEST: GAME FILES, VERSION 4 (29 Dec 2026)
 ==================================================
 Shown inside a page of psgsecrets.com. Plain files, served by GitHub Pages.
 
@@ -12,3 +12,4 @@ The Sustainable Futures Lab content is one file: sfl/data/sfl-free/content.js
 Until it is there, the frame shows that game as "Coming soon".
 
 Version 3 (18 Dec 2026): each game ends when its clock runs out; only answers confirmed in time count.
+Version 4 (29 Dec 2026): any game can be started first, one at a time. The three games and their content are those of version 3.

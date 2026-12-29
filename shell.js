@@ -9,10 +9,10 @@
         result here;
      3. tells the page around it the figures of that game: NUMBERS ONLY, never
         an answer, and shows the cards again;
-     4. opens the next game only when the page around it has said so.
+     4. lets the visitor start any game that is not finished, one at a time.
 
-   The visitor sees no result here. Score, percentile, the e-mail form and
-   the offer are drawn by the page around this frame.
+   The visitor sees no result here. Score, percentile and the offer are drawn
+   by the page around this frame.
 
    NOTHING IS STORED IN THE BROWSER. A refresh during a game loses that game.
    Games finished earlier can be marked as done by the page around the frame
@@ -24,12 +24,14 @@
    THE MESSAGES. All of them carry  psg: "free-test".
      From here to the page around it:
        { type: "shell-ready",   games, coming_soon }
+                                sent when the cards can be used, and once
+                                more when a game could not load
        { type: "game-started",  game }
        { type: "game-finished", game, score, of, weighted, percentile,
                                 minutes, late }
      From the page around it to here:
-       { type: "open",       game }   open this game when its turn comes
-       { type: "games-done", done }   games 1 to `done` were finished earlier
+       { type: "games-done", done }   the games in the list `done`, for example
+                                      [1, 3], were finished earlier
    Games are named by their number: 1, 2, 3.
    ========================================================================== */
 (function () {
@@ -44,7 +46,7 @@
   var state = {
     phase: 'home',               /* home | playing */
     current: null,               /* index of the game being played */
-    allowed: 1,                  /* how many games, counted from the first, may be opened */
+    ready: false,                /* the look-up of the content files is over: only now can a game be started */
     doneMessageUsed: false,      /* "games-done" is accepted once */
     games: S.games.map(function (g) {
       return { id: g.id, folder: g.folder, title: g.title, minutes: g.minutes,
@@ -68,14 +70,12 @@
     for (var i = 0; i < state.games.length; i++) if (state.games[i].id === id) return state.games[i];
     return null;
   }
-  function nextIndex() {
-    for (var i = 0; i < state.games.length; i++) if (!state.games[i].done) return i;
-    return -1;
-  }
-  /* The gate, in one place: the game's turn has come, the page around the
-     frame has allowed it, and its content is there. */
+  /* The gate, in one place: any game may be started that is not finished and
+     whose content is there (looked up when the frame loads), as long as no
+     game is being played. */
   function mayOpen(i) {
-    return i >= 0 && i === nextIndex() && i < state.allowed && !state.games[i].comingSoon;
+    var g = state.games[i];
+    return !!g && state.ready && state.phase === 'home' && !g.done && !g.comingSoon;
   }
 
   /* ====================================================================== *
@@ -105,29 +105,30 @@
 
   function isWhole(n) { return typeof n === 'number' && isFinite(n) && Math.floor(n) === n; }
 
+  /* A list of one or more games by number, each once: [2], [1, 3], [1, 2, 3]. */
+  function isGameList(list) {
+    if (!Array.isArray(list) || !list.length || list.length > state.games.length) return false;
+    for (var i = 0; i < list.length; i++) {
+      if (!isWhole(list[i]) || list[i] < 1 || list[i] > state.games.length || list.indexOf(list[i]) !== i) return false;
+    }
+    return true;
+  }
+
   function fromOuter(event) {
     if (!inOuterPage() || event.source !== window.parent) return;
     if (OUTER.indexOf(event.origin) === -1) return;
     var data = event.data;
     if (!data || typeof data !== 'object' || data.psg !== MARK) return;
 
-    if (data.type === 'open') {
-      /* higher than now, and not more than the games there are */
-      if (!isWhole(data.game) || data.game <= state.allowed || data.game > state.games.length) return;
-      state.allowed = data.game;
-      if (state.phase === 'home') render();
-      return;
-    }
-
     if (data.type === 'games-done') {
-      /* Picking a run up again. Once after loading, before any game has been
-         opened here, and never for all the games: one must be left to play. */
+      /* Picking a run up again. Once after loading, and only before any game
+         has been started or finished here. The list holds different whole
+         numbers of games; all of them may be in it. */
       if (state.doneMessageUsed) return;
       if (state.games.some(function (g) { return g.started || g.done; })) return;
-      if (!isWhole(data.done) || data.done < 1 || data.done >= state.games.length) return;
+      if (!isGameList(data.done)) return;
       state.doneMessageUsed = true;
-      for (var i = 0; i < data.done; i++) state.games[i].done = true;
-      state.allowed = Math.max(state.allowed, data.done + 1);
+      data.done.forEach(function (n) { state.games[n - 1].done = true; });
       render();
     }
   }
@@ -229,10 +230,8 @@
     state.phase = 'playing';
     render();
     try { g.frame.focus(); } catch (e) { /* nothing */ }
-    if (!g.started) {
-      g.started = true;
-      tellOuter({ type: 'game-started', game: index + 1 });
-    }
+    g.started = true;
+    tellOuter({ type: 'game-started', game: index + 1 });   /* again after "Try again": the game before it was dropped */
   }
 
   function dropFrame(g) {
@@ -272,9 +271,11 @@
     }
     if (data.type === 'mock-error') {
       if (g.done) return;
+      dropFrame(g);                           /* another game may be started now: nothing of this one may still speak */
       g.error = (data.errors && data.errors.length) ? data.errors.map(String) : ['The game could not start.'];
       state.phase = 'home';
       render();
+      tellReady();                            /* so the page around it knows that nothing is being played any more */
     }
   }
 
@@ -296,7 +297,6 @@
    * THE ONE SCREEN: THE CARDS
    * ====================================================================== */
   function homeHtml() {
-    var next = nextIndex();
     var cards = state.games.map(function (g, i) {
       var cls = 'game-card', foot;
       if (g.done) {
@@ -305,23 +305,20 @@
       } else if (g.comingSoon) {
         cls += ' is-locked';
         foot = '<span class="gc-state">' + esc(W.coming_soon) + '</span>';
-      } else if (i === next && g.error) {
+      } else if (g.error) {
         cls += ' is-error';
         foot = '<p class="gc-state" style="color:var(--error)">' + esc(W.could_not_load) + '</p>' +
                '<ul class="gc-error">' + g.error.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul>' +
                '<div style="margin-top:8px"><button class="btn" type="button" data-act="retry" data-i="' + i + '">' + esc(W.try_again) + '</button></div>';
-      } else if (mayOpen(i)) {
-        cls += ' is-next';
-        foot = '<button class="btn" type="button" data-act="play" data-i="' + i + '">' + esc(W.start) + '</button>';
-      } else if (i === next) {
-        cls += ' is-locked';
-        foot = '<span class="gc-state">' + esc(W.waiting) + '</span>';
+      } else if (!state.ready) {
+        foot = '';                            /* for a moment while the frame loads: no button that would do nothing */
       } else {
-        cls += ' is-locked';
-        foot = '<span class="gc-state">' + esc(fill(W.opens_after, { game: state.games[i - 1].title })) + '</span>';
+        cls += ' is-next';
+        foot = '<button class="btn" type="button" data-act="play" data-i="' + i + '" aria-label="' + esc(W.start + ': ' + g.title) + '">' + esc(W.start) + '</button>';
       }
+      var step = fill(W.game_number || '', { n: i + 1, total: state.games.length });
       return '<div class="' + cls + '" data-card="' + esc(g.id) + '">' +
-               '<span class="gc-step">' + esc(fill(W.game_number, { n: i + 1, total: state.games.length })) + '</span>' +
+               (step ? '<span class="gc-step">' + esc(step) + '</span>' : '') +
                '<span class="gc-title">' + esc(g.title) + '</span>' +
                '<span class="gc-time">' + esc(fill(W.minutes, { n: g.minutes })) + '</span>' +
                '<div class="gc-foot">' + foot + '</div>' +
@@ -376,12 +373,19 @@
     return Promise.race([asked, waited]);
   }
 
-  document.title = W.page_title;
-  render();
-  Promise.all(state.games.map(lookUp)).then(function () {
-    if (state.phase === 'home') render();
+  /* "Ready": sent when the cards can be used, and again when a game could not
+     load (then, too, the cards are shown and nothing is being played). */
+  function tellReady() {
     var soon = [];
     state.games.forEach(function (g, i) { if (g.comingSoon) soon.push(i + 1); });
     tellOuter({ type: 'shell-ready', games: state.games.length, coming_soon: soon });
+  }
+
+  document.title = W.page_title;
+  render();
+  Promise.all(state.games.map(lookUp)).then(function () {
+    state.ready = true;
+    render();
+    tellReady();
   });
 }());
