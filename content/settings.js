@@ -36,7 +36,7 @@ window.FREE_TEST_SETTINGS = {
   /* Every word a visitor can read on this frame's own screen. */
   words: {
     page_title: "Free test",
-    heading: "The free test",
+    heading: "Free Solve Readiness Test",
     intro: "Three games, in any order: 35, 30 and 30 minutes. Take a break between games if you like. Do not refresh or leave this page during a game: a game you have not finished is lost.",
     game_number: "",   /* empty: no number, because any game may come first */
     minutes: "{n} minutes",
